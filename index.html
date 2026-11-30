@@ -169,6 +169,13 @@
   dialog .x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--mute); font: 300 26px Jost, sans-serif; cursor: pointer; }
 
   .solid-bg { background: var(--ink); position: relative; z-index: 1; }
+  #shop::before, #shop::after { content: ""; position: absolute; left: 0; right: 0; height: 34vh; pointer-events: none;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #shop::before { bottom: 100%; background: linear-gradient(to bottom, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); mask-image: linear-gradient(to bottom, transparent, #000 70%); }
+  #shop::after { top: 100%; background: linear-gradient(to top, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 70%); mask-image: linear-gradient(to top, transparent, #000 70%); }
+  body.viewing #shop::after { display: none; }
   .pill { position: fixed; z-index: 24; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px 0 26px; border-radius: 999px; cursor: pointer;
     font: 500 11px Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--pearl);
@@ -209,13 +216,16 @@
     .cards.has-open .card:not(.expanded) { display: none; }
     .card.expanded { cursor: default; }
     .card.expanded .view-btn { display: none; }
-    .card.expanded .mnav { display: flex; justify-content: space-between; gap: 12px; margin: -6px 0 4px; }
+    .card.expanded .mnav { display: flex; justify-content: space-between; gap: 10px; margin: -4px 0 6px; }
     .card.expanded .disc-inline { display: inline-flex; }
-    .card.expanded .mnav.bottom { margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 6px; }
+    .card.expanded .mnav.bottom { margin: 10px 0 0; border-top: 1px solid var(--line); padding-top: 16px; }
     /* while a stick is open, the page ends at its description: no 3D story underneath */
     body.viewing main > :not(#hero):not(#shop), body.viewing footer, body.viewing #discover, body.viewing #totop, body.viewing #skip { display: none !important; }
     body.viewing #shop { padding-bottom: 6vh; }
-    .mnav button { min-height: 44px; background: none; border: 0; color: var(--gold); font: 500 11px Jost, sans-serif; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; padding: 0; }
+    .mnav button { flex: 1; min-height: 46px; border-radius: 999px; cursor: pointer; padding: 0 14px; font: 500 11px Jost, sans-serif; letter-spacing: .22em; text-transform: uppercase;
+      border: 1px solid rgba(201,163,90,.6); background: rgba(255,255,255,.04); color: var(--pearl); transition: background .2s, color .2s; }
+    .mnav button[data-switch] { background: var(--pearl); color: #120f0b; border-color: var(--pearl); }
+    .mnav button:active { background: var(--gold); color: #120f0b; border-color: var(--gold); }
     .hero-copy { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     .notes li { grid-template-columns: 1fr; gap: 2px; font-size: 13px; }
   }
@@ -530,7 +540,7 @@ function makeStick(men, sc) {
 
 // scroll-driven scene state (GSAP tweens these numbers; the render loop applies them)
 const S = {intro: 0, menX: -1.75, menY: 0, menRot: 0, menS: 1, womX: 1.75, womY: 0, womRot: 0, womS: 1, camZ: 14, camY: 1.1, tilt: 0.18, spinIdle: 1, fade: 1};
-let men, women;
+let men, women; const shopEl = document.getElementById('shop');
 
 function frame(t) {
   if (!men) return;
@@ -539,7 +549,9 @@ function frame(t) {
   camera.position.set(0, S.camY + 1.2, S.camZ * zMul); camera.lookAt(0, 0.25, 0);
   men.position.set(S.menX, S.menY, 0); men.rotation.set(S.tilt * 0.3, S.menRot + idle, 0); men.scale.setScalar(S.menS);
   women.position.set(S.womX, S.womY, 0); women.rotation.set(S.tilt * 0.3, S.womRot - idle, 0); women.scale.setScalar(S.womS);
-  stage.style.opacity = S.fade * S.intro;
+  const sr = shopEl.getBoundingClientRect(), vh = innerHeight, cl = (v) => Math.max(0, Math.min(1, v));
+  const mist = Math.max(cl((sr.top - vh * 0.15) / (vh * 0.7)), cl((vh * 0.85 - sr.bottom) / (vh * 0.7)));   // 1 = clear, 0 = misted out
+  stage.style.opacity = S.fade * S.intro * mist; stage.style.filter = mist < 0.999 ? `blur(${((1 - mist) * 8).toFixed(1)}px)` : 'none';
   renderer.render(scene, camera);
 }
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
