@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HUSH — Deodorant</title>
+<meta name="description" content="HUSH. Aluminum-free, baking-soda-free deodorant made for the heat. Join the waitlist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #0b0a09; --ink-2: #14110f; --stone: #d6cfc3; --pearl: #efe9df; --mute: #8f877c; --line: rgba(239,233,223,.14);
+    --gold: #c9a35a; --silver: #c9ccd1;
+    --gold-foil: linear-gradient(180deg,#f3dc9c 0%,#a57b2e 46%,#ecd08a 60%,#7a5520 100%);
+    --black-foil: linear-gradient(180deg,#6b6d73 0%,#1a1a1d 40%,#9a9da4 53%,#1d1d20 70%,#45464b 100%);
+    --pearl-foil: linear-gradient(180deg,#ffffff 0%,#cfc6b7 46%,#f6f1e8 60%,#b9ae9c 100%);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--pearl); font-family: Jost, "Helvetica Neue", Arial, sans-serif; }
+  body { overflow-x: hidden; }
+  body.locked { overflow: hidden; height: 100vh; }
+  a { color: inherit; }
+  .foil-gold, .foil-black, .foil-pearl { -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .foil-gold { background-image: var(--gold-foil); }
+  .foil-black { background-image: var(--black-foil); }
+  .foil-pearl { background-image: var(--pearl-foil); }
+  .wide { letter-spacing: .5em; padding-left: .5em; }
+  .eyebrow { font: 500 12px Jost, sans-serif; letter-spacing: .4em; text-transform: uppercase; color: var(--mute); }
+
+  /* ---------- 3D stage behind everything */
+  #stage { position: fixed; inset: 0; z-index: 0; background: radial-gradient(120% 80% at 50% 40%, #1d1814 0%, #0e0c0a 55%, #070606 100%); }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  main { position: relative; z-index: 1; }
+
+  /* ---------- gate / intro */
+  #gate { position: fixed; inset: 0; z-index: 50; background: #000; display: grid; place-items: center; }
+  #gate .word { font: 300 clamp(40px, 9vw, 120px) Jost, sans-serif; letter-spacing: .5em; padding-left: .5em; will-change: transform, opacity;
+    background-size: 100% 220%; animation: shimmer 4s ease-in-out infinite; }
+  @keyframes shimmer { 0%,100% { background-position: 0 0; } 50% { background-position: 0 100%; } }
+  #gate .glow-g { filter: drop-shadow(0 0 22px rgba(214,170,90,.45)); }
+  #gate .glow-b { filter: drop-shadow(0 0 18px rgba(190,195,205,.18)); }
+  #gate .enter { position: absolute; bottom: max(64px, 12vh); left: 50%; transform: translateX(-50%); background: none; border: 1px solid var(--line); color: var(--pearl);
+    font: 400 12px Jost, sans-serif; letter-spacing: .45em; padding: 16px 28px 16px 34px; border-radius: 999px; cursor: pointer; min-height: 44px; transition: border-color .25s, background .25s; }
+  #gate .enter:hover, #gate .enter:focus-visible { border-color: var(--gold); background: rgba(201,163,90,.08); outline: none; }
+  #gate .shhline { position: absolute; left: 50%; top: calc(50% + clamp(34px, 6.5vw, 86px)); width: 160px; height: 1px; margin-left: -80px; transform: scaleX(0);
+    background: linear-gradient(90deg, transparent, #d8b46a, transparent); opacity: .9; pointer-events: none; }
+  #gate .sweep { background-image: linear-gradient(100deg, #3a3b3f 0%, #1b1b1e 38%, #f3dc9c 48%, #b58a3a 52%, #1b1b1e 62%, #3a3b3f 100%) !important; background-size: 320% 100% !important; background-position: 100% 0; animation: none !important; }
+  #gate .flash-unused { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: radial-gradient(circle, #fff4d6 0%, rgba(214,170,90,.6) 40%, rgba(214,170,90,0) 70%); opacity: 0; pointer-events: none; }
+
+  /* ---------- nav */
+  nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) 18px max(20px, env(safe-area-inset-left, 0px));
+    mix-blend-mode: normal; opacity: 0; }
+  nav .logo { font: 300 15px Jost, sans-serif; letter-spacing: .55em; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px 0 26px; border-radius: 999px; cursor: pointer;
+    font: 500 11px Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; border: 1px solid rgba(201,163,90,.55); background: rgba(10,9,8,.35);
+    color: var(--pearl); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .25s, border-color .25s, color .25s; }
+  .btn:hover, .btn:focus-visible { background: var(--gold); color: #120f0b; border-color: var(--gold); outline: none; }
+  .btn.solid { background: var(--pearl); color: #120f0b; border-color: var(--pearl); }
+  .btn.solid:hover, .btn.solid:focus-visible { background: var(--gold); border-color: var(--gold); }
+
+  /* ---------- hero: giant flowing letters */
+  #hero { height: 100vh; min-height: 560px; position: relative; overflow: hidden; }
+  .giant { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 2vw; pointer-events: none; }
+  .giant span { font: 700 clamp(90px, 19vw, 300px) Jost, sans-serif; line-height: .8; display: inline-block; will-change: transform;
+    background-image: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.015) 55%, rgba(255,255,255,.06));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: max(48px, 9vh); text-align: center; display: grid; gap: 18px; justify-items: center;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  .hero-copy h1 { margin: 0; font: 300 clamp(17px, 2vw, 24px) Jost, sans-serif; letter-spacing: .12em; text-wrap: balance; }
+  .scroll-cue { width: 1px; height: 48px; background: linear-gradient(var(--gold), transparent); animation: cue 2.2s ease-in-out infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- pinned spin */
+  .pin { height: 100vh; position: relative; overflow: hidden; }
+  .callout { position: absolute; max-width: min(380px, 40vw); opacity: 0; }
+  .callout h2 { margin: 0 0 10px; font: 300 clamp(22px, 2.6vw, 38px) Jost, sans-serif; letter-spacing: .08em; line-height: 1.05; text-wrap: balance; }
+  .callout p { margin: 0; font: 300 clamp(14px, 1.25vw, 17px)/1.6 Jost, sans-serif; color: #b8b0a4; }
+  .callout .n { font: 500 11px Jost, sans-serif; letter-spacing: .4em; color: var(--gold); margin-bottom: 14px; display: block; }
+  .L { left: max(24px, 7vw); } .R { right: max(24px, 7vw); text-align: right; }
+  .T { top: 22vh; } .B { bottom: 18vh; }
+
+  /* ---------- pair / scent notes */
+  .notes { position: absolute; top: 50%; transform: translateY(-30%); width: min(250px, 24vw); opacity: 0; }
+  .notes h3 { margin: 0 0 4px; font: 300 clamp(15px, 1.5vw, 20px) Jost, sans-serif; letter-spacing: .3em; }
+  .notes .who { font: 500 11px Jost, sans-serif; letter-spacing: .4em; color: var(--mute); margin-bottom: 16px; display: block; }
+  .notes ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .notes li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font: 300 14px/1.5 Jost, sans-serif; color: #c8c0b3; border-top: 1px solid var(--line); padding-top: 10px; }
+  .notes li b { font: 500 10px Jost, sans-serif; letter-spacing: .3em; color: var(--mute); padding-top: 3px; }
+  .notes.men { left: max(24px, 4vw); } .notes.women { right: max(24px, 4vw); text-align: right; }
+  .notes.women li { grid-template-columns: 1fr 74px; } .notes.women li b { order: 2; }
+  .pair-title { position: absolute; top: 15vh; left: 0; right: 0; text-align: center; opacity: 0; padding-inline: 16px; }
+  .pair-title h2 { margin: 10px 0 0; font: 300 clamp(20px, 2.4vw, 34px) Jost, sans-serif; letter-spacing: .1em; text-wrap: balance; }
+
+  /* ---------- marquee */
+  #heat { padding: 18vh 0 14vh; overflow: hidden; position: relative; }
+  .row { white-space: nowrap; font: 200 clamp(38px, 6.5vw, 104px) Jost, sans-serif; letter-spacing: .04em; line-height: 1.05; will-change: transform; }
+  .row { overflow: hidden; }
+  .row .belt { display: flex; width: max-content; animation: belt 32s linear infinite; }
+  .row .belt.rev { animation-direction: reverse; animation-duration: 38s; }
+  .row .belt > span { display: inline-flex; align-items: center; flex: none; }
+  .row b, .row i { font: inherit; font-style: normal; }
+  @keyframes belt { to { transform: translateX(-50%); } }
+  .row .g { color: transparent; -webkit-text-stroke: 1px rgba(201,163,90,.55); }
+  .row .dot { color: var(--gold); padding: 0 .4em; }
+  .heat-copy { max-width: 62ch; margin: 8vh auto 0; text-align: center; font: 300 clamp(16px, 1.6vw, 20px)/1.7 Jost, sans-serif; color: #bdb5a8; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* ---------- shop */
+  section.wrap { padding-block: 14vh; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .inner { max-width: 1180px; margin: 0 auto; }
+  .shop-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .more-cue { margin: 64px 0 0; display: grid; justify-items: center; gap: 14px; }
+  .shop-head h2 .wht { color: #f6f2ea; }
+  .shop-head h2 { margin: 12px 0 0; font: 300 clamp(26px, 3vw, 42px) Jost, sans-serif; letter-spacing: .06em; }
+  .shop-head p { margin: 0; max-width: 40ch; color: #b8b0a4; font: 300 16px/1.6 Jost, sans-serif; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card { border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); overflow: hidden; display: grid; min-width: 0; }
+  .card .shot { aspect-ratio: 4/5; overflow: hidden; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 45%, #211b16, #0d0b0a 75%); position: relative; }
+  .card .shot canvas.viewer { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  .card .shot canvas.viewer:active { cursor: grabbing; }
+  .card .drag { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font: 500 10px Jost, sans-serif; letter-spacing: .35em; color: var(--mute); pointer-events: none; }
+  .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card .price { font: 300 24px Jost, sans-serif; letter-spacing: .06em; }
+  .card .pitch strong { font-weight: 500; color: #f6f2ea; }
+  .card .pitch { margin: 0; color: #c8c0b3; font: 300 15px/1.6 Jost, sans-serif; }
+  .card .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card .actions .btn { width: auto; padding: 0 12px 0 16px; }
+  .card .more { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
+  .card .more p { margin: 0; color: #c8c0b3; font: 300 15px/1.7 Jost, sans-serif; }
+  .card .more ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+  .card .more li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font: 300 14px/1.5 Jost, sans-serif; color: #c8c0b3; border-top: 1px solid var(--line); padding-top: 8px; }
+  .card .more li b { font: 500 10px Jost, sans-serif; letter-spacing: .3em; color: var(--gold); padding-top: 3px; }
+  .card .shot .tag { position: absolute; top: 18px; left: 18px; }
+  .card .body { padding: 24px; display: grid; gap: 14px; }
+  .card h3 { margin: 0; font: 300 22px Jost, sans-serif; letter-spacing: .32em; }
+  .card .scent { font: 400 13px Jost, sans-serif; letter-spacing: .22em; color: var(--gold); }
+  .card .spec { display: flex; justify-content: space-between; color: var(--mute); font: 400 13px Jost, sans-serif; letter-spacing: .08em; border-top: 1px solid var(--line); padding-top: 14px; }
+  .card .btn { width: 100%; }
+  .card { align-self: start; }
+
+  /* ---------- story + signup */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
+  .story h2 { margin: 14px 0 0; font: 300 clamp(26px, 3vw, 42px)/1.15 Jost, sans-serif; letter-spacing: .04em; text-wrap: balance; }
+  .story p { color: #bdb5a8; font: 300 17px/1.75 Jost, sans-serif; max-width: 52ch; margin: 0 0 16px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 28px; }
+  .facts div { background: var(--ink); padding: 20px 16px; display: grid; gap: 6px; }
+  .facts b { font: 300 28px Jost, sans-serif; color: var(--pearl); }
+  .facts span { font: 500 10px Jost, sans-serif; letter-spacing: .3em; color: var(--mute); }
+  .signup { text-align: center; display: grid; gap: 22px; justify-items: center; }
+  .signup h2 { margin: 0; font: 300 clamp(32px, 5vw, 68px) Jost, sans-serif; letter-spacing: .5em; padding-left: .5em; }
+  .signup p { margin: 0; color: #bdb5a8; font: 300 17px/1.6 Jost, sans-serif; max-width: 46ch; }
+  form.join { display: flex; gap: 10px; width: min(520px, 100%); flex-wrap: wrap; }
+  form.join label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  form.join input { flex: 1 1 220px; min-height: 48px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--pearl);
+    font: 400 15px Jost, sans-serif; padding: 0 20px; outline: none; transition: border-color .2s; }
+  form.join input:focus { border-color: var(--gold); }
+  form.join .btn { min-height: 48px; }
+  .msg { min-height: 20px; font: 400 13px Jost, sans-serif; letter-spacing: .12em; color: var(--gold); }
+  footer { border-top: 1px solid var(--line); padding: 28px max(16px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--mute); font: 400 12px Jost, sans-serif; letter-spacing: .2em; position: relative; z-index: 1; background: var(--ink); }
+
+  /* ---------- waitlist modal */
+  dialog { border: 1px solid var(--line); border-radius: 22px; background: #110f0d; color: var(--pearl); padding: 36px 28px; width: min(460px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(6px); }
+  dialog h3 { margin: 0 0 6px; font: 300 24px Jost, sans-serif; letter-spacing: .3em; }
+  dialog p { margin: 0 0 20px; color: #b8b0a4; font: 300 15px/1.6 Jost, sans-serif; }
+  dialog .x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--mute); font: 300 26px Jost, sans-serif; cursor: pointer; }
+
+  .solid-bg { background: var(--ink); position: relative; z-index: 1; }
+  .pill { position: fixed; z-index: 24; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px 0 26px; border-radius: 999px; cursor: pointer;
+    font: 500 11px Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--pearl);
+    background: rgba(12,10,9,.45); border: 1px solid rgba(201,163,90,.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: opacity .45s ease, background .25s, color .25s; animation: float 2.8s ease-in-out infinite; }
+  .pill.top { bottom: auto; top: calc(22px + env(safe-area-inset-top, 0px)); }
+  .pill .ar { color: var(--gold); font-size: 14px; letter-spacing: 0; }
+  .pill:hover, .pill:focus-visible { background: var(--gold); color: #120f0b; outline: none; }
+  .pill:hover .ar, .pill:focus-visible .ar { color: #120f0b; }
+  .pill.hide { opacity: 0; pointer-events: none; }
+  @keyframes float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6px); } }
+  @media (max-width: 760px) { .pill.top { top: calc(70px + env(safe-area-inset-top, 0px)); } }
+  .skip { position: fixed; z-index: 25; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); opacity: 0; transition: opacity .3s, background .25s, color .25s; }
+  .skip.gone { opacity: 0 !important; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .story { grid-template-columns: 1fr; }
+    .callout { max-width: calc(100vw - 48px); }
+    .L, .R { left: 24px; right: 24px; text-align: left; }
+    .T { top: 14vh; } .B { bottom: 12vh; }
+    .notes { width: calc(50vw - 24px); top: auto; bottom: calc(3vh + env(safe-area-inset-bottom, 0px)); transform: none; }
+    .notes.men { left: 16px; } .notes.women { right: 16px; }
+    .notes h3 { font-size: 13px; letter-spacing: .22em; }
+    .notes ol { margin-top: 10px !important; gap: 6px; }
+    .notes li, .notes.women li { grid-template-columns: 1fr; font-size: 12px; padding-top: 6px; }
+    .notes.women li b { order: 0; }
+    .pair-title { top: 11vh; }
+    .callout h2 { font-size: 24px; } .callout p { font-size: 14px; }
+    .card .actions { grid-template-columns: 1fr; }
+    .hero-copy { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+    .notes li { grid-template-columns: 1fr; gap: 2px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #gate .word { animation: none; }
+    .scroll-cue { animation: none; }
+    .row .belt { animation: none; }
+    .pill { animation: none; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="stage" aria-hidden="true"></div>
+
+<div id="gate" role="dialog" aria-label="Enter HUSH">
+  <div class="word foil-black glow-b" id="gateWord">HUSH</div>
+  <div class="shhline" id="gateLine" aria-hidden="true"></div>
+  <button class="enter" id="enter">ENTER</button>
+</div>
+
+<button id="discover" class="pill hide" aria-label="Discover HUSH, scroll into the story">Discover HUSH <span class="ar">↓</span></button>
+<button id="totop" class="pill top hide" aria-label="Time to HUSH, back up to the products">Time to HUSH <span class="ar">↑</span></button>
+<button id="skip" class="btn skip" aria-label="Skip the story">Skip ↓</button>
+<nav id="nav">
+  <a class="logo" href="#hero">HUSH</a>
+  <button class="btn" data-waitlist>Join waitlist</button>
+</nav>
+
+<main>
+  <section id="hero">
+    <div class="giant" aria-hidden="true"><span>H</span><span>U</span><span>S</span><span>H</span></div>
+    <div class="hero-copy">
+      <span class="eyebrow">Deodorant · Made for the heat</span>
+      <h1>Sweat if you want. Nobody has to know.</h1>
+    </div>
+  </section>
+
+  <section id="shop" class="wrap solid-bg">
+    <div class="inner">
+      <div class="shop-head">
+        <div><span class="eyebrow">The first batch</span><h2><span class="wht">Two sticks.</span> <span class="foil-gold">One quiet brand.</span></h2></div>
+        <p>$16 a stick. The first run is small, so join the waitlist to get first access when it drops.</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-who="men">
+          <div class="shot"><span class="eyebrow tag">For men</span><canvas class="viewer" aria-label="HUSH men's stick, drag to turn it"></canvas><span class="drag">Drag to turn</span></div>
+          <div class="body">
+            <div class="top"><h3>HUSH</h3><span class="price">$16</span></div>
+            <span class="scent">SANDALWOOD &amp; BERGAMOT</span>
+            <p class="pitch">Made for men who want to smell like they have it together, even when it's 110° out. It goes on clear, so there are <strong>no white marks</strong>: not on your pits, not on your black tee.</p>
+            <div class="spec"><span>2.6 oz · 75 g</span><span>Clear · no white marks</span></div>
+            <div class="actions"><button class="btn" data-notes aria-expanded="false">See notes</button><button class="btn solid" data-waitlist>Join waitlist</button></div>
+            <div class="more" hidden>
+              <p>It opens like a cold shower on a hot morning: bright bergamot and a breath of neroli, clean and awake. As the day heats up it settles into something smoother, soft lavender and iris, the quiet, expensive kind of fresh you'd catch on a well-cut shirt. By evening it's warm sandalwood, white musk and a trace of amber, sitting close to your skin.</p>
+              <p>It isn't loud and it won't fight your cologne. It's the reason someone leans in a little closer and asks what you're wearing.</p>
+              <ol><li><b>TOP</b>Bergamot, neroli</li><li><b>HEART</b>Lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-who="women">
+          <div class="shot"><span class="eyebrow tag">For women</span><canvas class="viewer" aria-label="HUSH women's stick, drag to turn it"></canvas><span class="drag">Drag to turn</span></div>
+          <div class="body">
+            <div class="top"><h3>HUSH</h3><span class="price">$16</span></div>
+            <span class="scent">CLEAN LINEN</span>
+            <p class="pitch">Made for women who want their perfume to be what people notice, and still feel fresh all day.</p>
+            <div class="spec"><span>2.6 oz · 75 g</span><span>Aluminum-free</span></div>
+            <div class="actions"><button class="btn" data-notes aria-expanded="false">See notes</button><button class="btn solid" data-waitlist>Join waitlist</button></div>
+            <div class="more" hidden>
+              <p>Most deodorants show up with a loud scent of their own and end up fighting your perfume. Clean Linen doesn't. It smells like sheets just off the line: airy fresh laundry, a soft powdery floral, and a cashmere-soft musk that sits quietly underneath whatever you wear.</p>
+              <p>You stay fresh from morning to night, and your perfume still gets the compliment.</p>
+              <ol><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="spin" class="pin">
+    <div class="callout L T" data-c="0"><span class="n">01</span><h2>No aluminum.</h2><p>Nothing that plugs you up. Just odor protection that keeps up with you.</p></div>
+    <div class="callout R T" data-c="1"><span class="n">02</span><h2>No baking soda.</h2><p>The ingredient behind most "natural deodorant" rashes. Left out on purpose.</p></div>
+    <div class="callout L B" data-c="2"><span class="n">03</span><h2>Made for 110°F.</h2><p>Built in Phoenix, tested where summer actually means it.</p></div>
+    <div class="callout R B" data-c="3"><span class="n">04</span><h2>No white marks.</h2><p>The men's stick goes on clear. Nothing chalky on your skin, nothing on your black tee, nothing on the inside of your shirt.</p></div>
+  </section>
+
+  <section id="pair" class="pin">
+    <div class="pair-title"><span class="eyebrow">Two scents · quiet on purpose</span><h2>Light enough to sit under your cologne or perfume.</h2></div>
+    <div class="notes men"><span class="who">Men's</span><h3 class="foil-pearl">SANDALWOOD<br>&amp; BERGAMOT</h3>
+      <ol style="margin-top:16px"><li><b>TOP</b>Bergamot, a touch of neroli</li><li><b>HEART</b>Soft lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol></div>
+    <div class="notes women"><span class="who">Women's</span><h3 class="foil-gold">CLEAN LINEN</h3>
+      <ol style="margin-top:16px"><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol></div>
+  </section>
+
+  <section id="heat" class="solid-bg">
+    <div class="row r1" aria-label="110 degrees, the gym, a hot car, August"><div class="belt"><span>110°F<i class="dot">·</i><b class="g">THE GYM</b><i class="dot">·</i>A HOT CAR<i class="dot">·</i><b class="g">AUGUST</b><i class="dot">·</i></span><span aria-hidden="true">110°F<i class="dot">·</i><b class="g">THE GYM</b><i class="dot">·</i>A HOT CAR<i class="dot">·</i><b class="g">AUGUST</b><i class="dot">·</i></span></div></div>
+    <div class="row r2" aria-label="first dates, door to door, leg day"><div class="belt rev"><span><b class="g">FIRST DATES</b><i class="dot">·</i>DOOR TO DOOR<i class="dot">·</i><b class="g">LEG DAY</b><i class="dot">·</i></span><span aria-hidden="true"><b class="g">FIRST DATES</b><i class="dot">·</i>DOOR TO DOOR<i class="dot">·</i><b class="g">LEG DAY</b><i class="dot">·</i></span></div></div>
+    <p class="heat-copy">Most people never find a deodorant they actually like. They just grab whatever's on the shelf. HUSH is for the ones who sweat, and still want to smell like nothing happened.</p>
+  </section>
+
+  <section id="story" class="wrap solid-bg">
+    <div class="inner story">
+      <div><span class="eyebrow">Why HUSH</span><h2>Built in Phoenix, where 110° is a Tuesday.</h2></div>
+      <div>
+        <p>HUSH started with a simple problem: sweating through the summer, and never finding a deodorant that kept up without aluminum, rashes or white marks.</p>
+        <p>So we're making one. Light scent, clean ingredients, and a stick that holds up in real heat.</p>
+        <div class="facts"><div><b>0</b><span>ALUMINUM</span></div><div><b>0</b><span>BAKING SODA</span></div><div><b>2.6</b><span>OZ</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="wrap solid-bg">
+    <div class="inner signup">
+      <h2 class="foil-gold">HUSH</h2>
+      <p>Get first access to the founding batch. No spam, just the drop.</p>
+      <form class="join" data-join>
+        <label for="emailMain">Email address</label>
+        <input id="emailMain" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn solid" type="submit">Join waitlist</button>
+      </form>
+      <div class="msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 HUSH · PHOENIX, AZ</span><span>KEEP IT HUSH</span></footer>
+
+<dialog id="wl">
+  <button class="x" aria-label="Close" data-close>×</button>
+  <h3>HUSH</h3>
+  <p>Join the waitlist for first access and founding pricing.</p>
+  <form class="join" data-join>
+    <label for="emailModal">Email address</label>
+    <input id="emailModal" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+    <button class="btn solid" type="submit">Join</button>
+  </form>
+  <div class="msg" role="status" aria-live="polite"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+// ===================== HUSH stick library (copied exactly from the locked mockup) =====================
+const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear();
+
+// ---------- stick shape: superellipse oval cross-section (≈2.4" wide, 1.3" deep), ~5" tall
+const A = 0.95, B = 0.95, NPOW = 2, N = 192, BODY_TOP = 3.78;   // ROUND cylinder stick, ~1.9" across
+const ring0 = (() => {
+  const raw = [];
+  for (let j = 0; j <= N; j++) {               // j=0 at the back, j=N/2 at the front (+z); u runs left->right on the front
+    const t = Math.PI * 1.5 - (j / N) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+    raw.push({x: A * Math.sign(c) * Math.pow(Math.abs(c), 2 / NPOW), z: B * Math.sign(s) * Math.pow(Math.abs(s), 2 / NPOW)});
+  }
+  let L = 0; raw[0].L = 0;
+  for (let j = 1; j <= N; j++) { L += Math.hypot(raw[j].x - raw[j - 1].x, raw[j].z - raw[j - 1].z); raw[j].L = L; }
+  raw.forEach((p) => p.u = p.L / L); return raw;
+})();
+
+function sideGeo(profile) {                     // profile: [scale, y]
+  const pos = [], uv = [], idx = [];
+  const y0 = 0.08, y1 = BODY_TOP;
+  profile.forEach(([s, y]) => ring0.forEach((p) => { pos.push(p.x * s, y, p.z * s); uv.push(p.u, Math.min(1, Math.max(0, (y - y0) / (y1 - y0)))); }));
+  const W = N + 1;
+  for (let i = 0; i < profile.length - 1; i++) for (let j = 0; j < N; j++) {
+    const a = i * W + j, b = (i + 1) * W + j, c = i * W + j + 1, d = (i + 1) * W + j + 1;
+    idx.push(a, c, b, c, d, b);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function discGeo(scale, y, up) {
+  const sh = new THREE.Shape(ring0.slice(0, N).map((p) => new THREE.Vector2(p.x * scale, (up ? -p.z : p.z) * scale)));
+  const g = new THREE.ShapeGeometry(sh, 24); g.rotateX(up ? -Math.PI / 2 : Math.PI / 2); g.translate(0, y, 0); return g;
+}
+const bodyProfile = [[0.93, 0], [0.965, 0.012], [0.985, 0.035], [1, 0.08], [1, BODY_TOP - 0.02], [0.99, BODY_TOP]];
+const capProfile = [[1.012, BODY_TOP + 0.025], [1.012, 4.80], [1.006, 4.87], [0.99, 4.925], [0.96, 4.965], [0.92, 4.99], [0.88, 5.0]];
+const bodyG = sideGeo(bodyProfile), capG = sideGeo(capProfile);
+const bottomG = discGeo(0.93, 0, false), topG = discGeo(0.88, 5.0, true), bodyTopG = discGeo(0.99, BODY_TOP, true);
+
+// ---------- label print: colour + roughness (matte vs gloss) + metal (foil) + clearcoat (spot UV)
+const CW = 2048, CH = 1300;
+function labelMaps(men, design) {
+  const mk = () => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; return [c, c.getContext('2d')]; };
+  const [colC, c] = mk(), [rouC, r] = mk(), [metC, m] = mk(), [coaC, k] = mk();
+  const bg = men ? '#151516' : '#d6cfc3', giant = men ? '#1d1d20' : '#cbc2b3', small = men ? '#8e9299' : '#3e3730';
+  c.fillStyle = bg; c.fillRect(0, 0, CW, CH);
+  r.fillStyle = 'rgb(205,205,205)'; r.fillRect(0, 0, CW, CH);       // matte plastic everywhere
+  m.fillStyle = '#000'; m.fillRect(0, 0, CW, CH); k.fillStyle = '#000'; k.fillRect(0, 0, CW, CH);
+  const cx = CW / 2;
+  const each = (fn) => [[c, 'col'], [r, 'rou'], [m, 'met'], [k, 'coa']].forEach(([ctx, kind]) => { ctx.save(); fn(ctx, kind); ctx.restore(); });
+
+  if (design !== 'three') {                                           // giant tone-on-tone HUSH, glossy spot-UV
+    const gx = design === 'cLeft' ? cx - 250 : design === 'cLeft2' ? cx - 375 : design === 'cMid' ? cx : cx - 470;
+    each((ctx, kind) => {
+      if (kind === 'met' && men) return;                              // women's giant = real metallic champagne-pearl
+      // women's: pearl-WHITE metallic (half-metal, near-white with the faintest warm/gold tint), glossy like the black one
+      ctx.fillStyle = kind === 'col' ? (men ? giant : '#f1ebe0') : kind === 'rou' ? (men ? 'rgb(28,28,28)' : 'rgb(40,40,40)') : kind === 'met' ? 'rgb(115,115,115)' : '#fff';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.translate(gx, CH * 0.5); ctx.rotate(-Math.PI / 2);
+      ctx.font = '700 400px Jost'; ctx.fillText('HUSH', 0, 0);
+    });
+  }
+  const stops = men ? ['#f4f5f7', '#9ba1a9', '#e9ebee', '#8e949c'] : ['#e2bf6e', '#b08433', '#d9b462', '#9c7226'];
+  each((ctx, kind) => {                                                // foil HUSH + shh line (+ —H— mark on #3)
+    const paint = (y0, y1) => { if (kind === 'col') { const g = ctx.createLinearGradient(0, y0, 0, y1); stops.forEach((s, i) => g.addColorStop(i / 3, s)); return g; }
+      // women's gold: part-metal so the gold colour itself shows, and no clear-coat sheen washing it out
+      return kind === 'rou' ? 'rgb(70,70,70)' : kind === 'met' ? (men ? '#fff' : 'rgb(150,150,150)') : (men ? '#fff' : '#000'); };
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '300 88px Jost'; ctx.letterSpacing = '44px'; ctx.fillStyle = paint(CH * 0.43, CH * 0.5); ctx.fillText('HUSH', cx + 22, CH * 0.46);
+    const lw = design === 'three' ? 400 : 280;
+    const lc = kind === 'col' ? (men ? '201,204,209' : '156,122,60') : kind === 'rou' ? '70,70,70' : kind === 'met' ? (men ? '255,255,255' : '150,150,150') : (men ? '255,255,255' : '0,0,0');
+    const lg = ctx.createLinearGradient(cx - lw / 2, 0, cx + lw / 2, 0);
+    lg.addColorStop(0, kind === 'rou' ? 'rgba(205,205,205,1)' : `rgba(${lc},0)`); lg.addColorStop(.5, `rgba(${lc},1)`); lg.addColorStop(1, kind === 'rou' ? 'rgba(205,205,205,1)' : `rgba(${lc},0)`);
+    ctx.fillStyle = lg; ctx.fillRect(cx - lw / 2, CH * 0.52, lw, 4);
+    if (design === 'three') { ctx.font = '300 52px Jost'; ctx.letterSpacing = '10px'; ctx.fillStyle = paint(CH * 0.3, CH * 0.35); ctx.fillText('— H —', cx + 5, CH * 0.33); }
+  });
+  c.fillStyle = small; c.textAlign = 'center'; c.textBaseline = 'middle';           // small matte ink
+  c.font = '500 30px Jost'; c.letterSpacing = '9px'; c.fillText('DEODORANT', cx + 4, CH * 0.59);
+  c.font = '400 25px Jost'; c.letterSpacing = '6px'; if (men) { c.fillText('SANDALWOOD', cx + 3, CH * 0.635); c.fillText('& BERGAMOT', cx + 3, CH * 0.665); } else c.fillText('CLEAN LINEN', cx + 3, CH * 0.635);
+  c.fillText('NET WT 2.6 OZ (75 g)', cx + 3, CH * 0.88);
+
+  // ---- back panel (the seam side, u=0/1): drawn at x=0 and x=CW so it wraps across the seam
+  const back = men ? {
+    name: "SANDALWOOD & BERGAMOT",
+    ing: 'Propylene Glycol, Water (Aqua), Sodium Stearate, Glycerin, Zinc Ricinoleate, Fragrance (Parfum), Tocopherol.',
+  } : {
+    name: "CLEAN LINEN",
+    ing: 'Caprylic/Capric Triglyceride, Maranta Arundinacea (Arrowroot) Root Powder, Euphorbia Cerifera (Candelilla) Wax, Magnesium Hydroxide, Butyrospermum Parkii (Shea) Butter, Zinc Oxide, Fragrance (Parfum), Tocopherol.',
+  };
+  const wrapText = (txt, maxW, x, y, lh) => { const words = txt.split(' '); let line = '';
+    for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { c.fillText(line, x, y); y += lh; line = w; } else line = t; }
+    if (line) c.fillText(line, x, y); return y + lh; };
+  for (const ox of [0, CW]) {
+    c.save(); c.translate(ox, 0); c.fillStyle = small; c.strokeStyle = small; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    let y = CH * 0.12;
+    c.font = '300 34px Jost'; c.letterSpacing = '12px'; c.fillText('— H —', 6, y); y += 58;
+    c.font = '500 22px Jost'; c.letterSpacing = '7px'; for (const ln of back.name.split(' & ').map((t, i) => (i ? '& ' : '') + t)) { c.fillText(ln, 3, y); y += 30; } y += 4;
+    c.globalAlpha = 0.5; c.fillRect(-300, y, 600, 1.5); c.globalAlpha = 1; y += 46;
+    c.font = '500 20px Jost'; c.letterSpacing = '6px'; c.fillText('INGREDIENTS', 3, y); y += 34;
+    c.font = '400 21px Jost'; c.letterSpacing = '0.5px'; y = wrapText(back.ing, 600, 0, y, 29) + 14;
+    c.font = '500 20px Jost'; c.letterSpacing = '6px'; c.fillText('DIRECTIONS', 3, y); y += 34;
+    c.font = '400 21px Jost'; c.letterSpacing = '0.5px'; y = wrapText('Twist up a little. Apply to clean, dry underarms. Reapply as needed.', 600, 0, y, 29) + 14;
+    c.font = '500 20px Jost'; c.letterSpacing = '6px'; c.fillText('CAUTION', 3, y); y += 34;
+    c.font = '400 21px Jost'; c.letterSpacing = '0.5px'; y = wrapText('For external use only. Do not apply to broken or irritated skin. Stop use if a rash or irritation occurs.', 600, 0, y, 29) + 22;
+    c.globalAlpha = 0.5; c.fillRect(-300, y, 600, 1.5); c.globalAlpha = 1; y += 44;
+    c.font = '500 19px Jost'; c.letterSpacing = '5px'; c.fillText('NO ALUMINUM  ·  NO BAKING SODA', 3, y); y += 30; c.fillText('MADE FOR THE HEAT', 3, y); y += 40;
+    c.font = '400 19px Jost'; c.letterSpacing = '3px'; c.fillText('DISTRIBUTED BY HUSH · PHOENIX, AZ', 2, y); y += 30;
+    c.fillText('NET WT 2.6 OZ (75 g)', 2, y);
+    c.restore();
+  }
+  const tex = (cv, srgb) => { const t = new THREE.CanvasTexture(cv); if (srgb) t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; };
+  return {map: tex(colC, true), rough: tex(rouC), metal: tex(metC), coat: tex(coaC)};
+}
+
+const bandG = sideGeo([[1.017, BODY_TOP + 0.03], [1.017, BODY_TOP + 0.16]]);
+const hCanvas = document.createElement('canvas'); hCanvas.width = hCanvas.height = 512;
+const hTex = new THREE.CanvasTexture(hCanvas);
+let hCircle = false;
+function drawH() { const x = hCanvas.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, 512, 512); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '300 280px Jost'; x.fillText('H', 256, 262);
+  if (hCircle) { x.strokeStyle = '#fff'; x.lineWidth = 9; x.beginPath(); x.arc(256, 256, 205, 0, Math.PI * 2); x.stroke(); }
+  hTex.needsUpdate = true; }
+const hPlane = new THREE.PlaneGeometry(1.1, 1.1).rotateX(-Math.PI / 2).translate(0, 5.004, 0);
+</script>
+<script>
+// ===================== site =====================
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NARROW = () => innerWidth < 760;
+const WAITLIST_ENDPOINT = '';   // TODO: connect (Netlify function / Shopify). Until then signups are only kept in this browser.
+
+// ---------- 3D stage
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.72;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 100);
+const pmrem = new THREE.PMREMGenerator(renderer);
+if (THREE.RoomEnvironment) scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.AmbientLight(0xffffff, 0.08));
+const key = new THREE.SpotLight(lin('#ffe8d0'), 0.7, 40, 0.7, 1); key.position.set(-9, 8, 4); scene.add(key);
+const rim = new THREE.SpotLight(lin('#ffcf9a'), 0.9, 30, 0.6, 1); rim.position.set(5, 6, -6); scene.add(rim);
+
+const LABELS = {};
+function makeStick(men, sc) {
+  const g = new THREE.Group();
+  const plastic = lin(men ? '#151516' : '#d6cfc3'), env = men ? 0.8 : 0.4;
+  const matte = new THREE.MeshPhysicalMaterial({color: plastic, roughness: 0.78, metalness: 0, envMapIntensity: env, side: THREE.DoubleSide});
+  const bodyMat = new THREE.MeshPhysicalMaterial({roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: env});
+  const t = LABELS[men] || (LABELS[men] = labelMaps(men, 'cLeft2'));   // build each label once, share it bodyMat.map = t.map; bodyMat.roughnessMap = t.rough; bodyMat.metalnessMap = t.metal; bodyMat.clearcoatMap = t.coat;
+  const capMat = new THREE.MeshPhysicalMaterial({color: plastic, roughness: 0.62, metalness: 0, envMapIntensity: env});
+  const metal = new THREE.MeshPhysicalMaterial({color: lin(men ? '#d9dce0' : '#d8b46a'), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, side: THREE.DoubleSide});
+  const hMetal = new THREE.MeshPhysicalMaterial({color: lin(men ? '#d9dce0' : '#d8b46a'), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, alphaMap: hTex, transparent: true, depthWrite: false});
+  g.add(new THREE.Mesh(bodyG, bodyMat), new THREE.Mesh(capG, capMat), new THREE.Mesh(topG, capMat), new THREE.Mesh(bandG, metal),
+        new THREE.Mesh(hPlane, hMetal), new THREE.Mesh(bottomG, matte), new THREE.Mesh(bodyTopG, matte));
+  const pivot = new THREE.Group(); g.position.y = -2.5; pivot.add(g); (sc || scene).add(pivot);   // pivot at the stick's middle
+  return pivot;
+}
+
+// scroll-driven scene state (GSAP tweens these numbers; the render loop applies them)
+const S = {intro: 0, menX: -1.75, menY: 0, menRot: 0, menS: 1, womX: 1.75, womY: 0, womRot: 0, womS: 1, camZ: 14, camY: 1.1, tilt: 0.18, spinIdle: 1, fade: 1};
+let men, women;
+
+function frame(t) {
+  if (!men) return;
+  const idle = REDUCED ? 0 : Math.sin(t * 0.0004) * 0.25 * S.spinIdle;
+  const zMul = NARROW() ? 1.75 : 1;
+  camera.position.set(0, S.camY + 1.2, S.camZ * zMul); camera.lookAt(0, 0.25, 0);
+  men.position.set(S.menX, S.menY, 0); men.rotation.set(S.tilt * 0.3, S.menRot + idle, 0); men.scale.setScalar(S.menS);
+  women.position.set(S.womX, S.womY, 0); women.rotation.set(S.tilt * 0.3, S.womRot - idle, 0); women.scale.setScalar(S.womS);
+  stage.style.opacity = S.fade * S.intro;
+  renderer.render(scene, camera);
+}
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+
+function snapshot(which) {        // studio shot of one stick for the shop cards
+  const save = {...S};
+  Object.assign(S, which === 'men' ? {menX: 0, womX: 40} : {womX: 0, menX: -40}, {menRot: 0.35, womRot: -0.35, camZ: 9.6, camY: 0.6, menY: 0, womY: 0, menS: 1, womS: 1, spinIdle: 0});
+  const w = renderer.domElement.width, h = renderer.domElement.height;
+  renderer.setSize(800, 1000, false); camera.aspect = 0.8; camera.updateProjectionMatrix();
+  const n = NARROW; window.NARROW = () => false; frame(0); const url = renderer.domElement.toDataURL('image/png'); window.NARROW = n;
+  renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  Object.assign(S, save); return url;
+}
+
+// ---------- smooth scroll + ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+if (window.Lenis && !REDUCED) {
+  lenis = new Lenis({lerp: 0.09, smoothWheel: true, wheelMultiplier: 1.7, touchMultiplier: 1.6}); lenis.stop();
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000)); gsap.ticker.lagSmoothing(0);
+}
+gsap.ticker.add(() => frame(performance.now()));
+
+// PACE: fast while travelling between things; when a block of words is on screen, scrolling slows so it can be read.
+// Keep scrolling hard and it pushes through; once the words are gone it's fast again.
+const READ = {spin: [[1.3, 1.8], [2.3, 2.8], [3.3, 3.8], [4.3, 4.8]], pair: [[1.05, 2.75]]};
+const reading = {spin: false, pair: false};
+function setPace() {
+  if (!lenis) return;
+  const slow = reading.spin || reading.pair, push = Math.abs(lenis.velocity || 0) > 38;
+  const w = slow && !push ? 0.38 : 1.75, t = slow && !push ? 0.45 : 1.6;
+  lenis.options.wheelMultiplier = w; lenis.options.touchMultiplier = t;
+  if (lenis.virtualScroll && lenis.virtualScroll.options) { lenis.virtualScroll.options.wheelMultiplier = w; lenis.virtualScroll.options.touchMultiplier = t; }
+}
+function readPace(which, t) { reading[which] = t >= 0 && READ[which].some(([a, b]) => t >= a && t <= b); setPace(); }
+
+function buildScroll() {
+  const scrub = REDUCED ? true : 0.5;
+  // hero: giant letters drift apart at different speeds and fade as you scroll; sticks rise and the camera pushes in
+  const speeds = [-60, -150, -95, -190];
+  document.querySelectorAll('.giant span').forEach((el, i) => {
+    gsap.to(el, {yPercent: REDUCED ? 0 : speeds[i], xPercent: REDUCED ? 0 : (i - 1.5) * 28, opacity: 0, ease: 'none',
+      scrollTrigger: {trigger: '#hero', start: 'top top', end: 'bottom top', scrub}});
+  });
+  gsap.to('.hero-copy', {opacity: 0, y: -40, ease: 'none', scrollTrigger: {trigger: '#hero', start: 'top top', end: '40% top', scrub}});
+
+  // spin: page locks; the men's stick takes centre stage and turns a full circle (front -> side HUSH -> ingredients -> front)
+  const spin = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top top', end: '+=170%', pin: true, scrub, anticipatePin: 1,
+    onUpdate: (st) => readPace('spin', st.progress * spin.duration()), onLeave: () => readPace('spin', -1), onLeaveBack: () => readPace('spin', -1)}});
+  spin.to(S, {menX: 0, womX: 7, womY: -1, camZ: 9.2, camY: 0.4, spinIdle: 0, duration: 1, ease: 'power2.inOut'}, 0)
+      .to(S, {menRot: Math.PI * 2, duration: 3.85, ease: 'none'}, 1)
+      .to(S, {menS: 1.08, duration: 1.92, ease: 'sine.inOut', yoyo: true, repeat: 1}, 1);
+  document.querySelectorAll('#spin .callout').forEach((el, i) => {
+    spin.fromTo(el, {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.35, ease: 'power2.out'}, 1 + i)
+        .to(el, {opacity: 0, y: -24, duration: 0.3, ease: 'power2.in'}, 1.75 + i);
+  });
+
+  // pair: the women's stick glides in beside him, scent notes appear
+  const pair = gsap.timeline({scrollTrigger: {trigger: '#pair', start: 'top top', end: '+=130%', pin: true, scrub, anticipatePin: 1,
+    onUpdate: (st) => readPace('pair', st.progress * pair.duration()), onLeave: () => readPace('pair', -1), onLeaveBack: () => readPace('pair', -1)}});
+  pair.to(S, {menX: -1.15, womX: 1.15, womY: 0, camZ: 12.5, camY: 0.8, womRot: Math.PI * 2, menRot: Math.PI * 2, duration: 1.4, ease: 'power3.inOut'}, 0)
+      .to('.pair-title', {opacity: 1, y: 0, duration: 0.5}, 0.6)
+      .fromTo('.notes.men', {opacity: 0, x: NARROW() ? 0 : -30}, {opacity: 1, x: 0, duration: 0.5}, 1.2)
+      .fromTo('.notes.women', {opacity: 0, x: NARROW() ? 0 : 30}, {opacity: 1, x: 0, duration: 0.5}, 1.45)
+      .to(S, {menRot: Math.PI * 2 + 0.35, womRot: Math.PI * 2 - 0.35, duration: 1, ease: 'sine.inOut'}, 1.6)
+      .to({}, {duration: 0.3});
+
+
+  // the 3D stage fades away as the solid sections slide up over it
+  gsap.to(S, {fade: 0, ease: 'none', scrollTrigger: {trigger: '#heat', start: 'top 90%', end: 'top 30%', scrub: true}});
+
+  // marquee = CSS conveyor belt (loops forever)
+
+  // gentle reveals for the rest
+  gsap.utils.toArray('.card, .story > div, .signup > *, .heat-copy, .shop-head > *').forEach((el) => {
+    gsap.from(el, {opacity: 0, y: 14, duration: 0.6, ease: 'power2.out', scrollTrigger: {trigger: el, start: 'top 88%', toggleActions: 'play none none reverse'}});
+  });
+}
+
+// ---------- intro: a hush. One slow sweep of gold light across the word, the letters draw in close,
+// a single "shh" line breathes underneath, and everything goes quiet into the site.
+function enterSite() {
+  const gate = document.getElementById('gate'), word = document.getElementById('gateWord'), btn = document.getElementById('enter'), line = document.getElementById('gateLine');
+  const tl = gsap.timeline();
+  tl.to(btn, {opacity: 0, y: 6, duration: 0.5, ease: 'power2.out'}).set(btn, {display: 'none'});
+  if (!REDUCED) {
+    tl.call(() => { word.classList.add('sweep'); })
+      .to(word, {backgroundPosition: '0% 0', duration: 1.6, ease: 'sine.inOut'}, '<')                       // gold light passes once
+      .to(word, {letterSpacing: '.24em', paddingLeft: '.24em', scale: 0.94, duration: 1.9, ease: 'sine.inOut'}, '<') // letters draw in close
+      .to(line, {scaleX: 1, duration: 1.1, ease: 'power2.out'}, '<0.5')                                    // shh
+      .to([word, line], {opacity: 0, filter: 'blur(3px)', duration: 1.0, ease: 'power2.in'}, '-=0.35')
+      .to(gate, {backgroundColor: 'rgba(0,0,0,0)', duration: 1.6, ease: 'sine.inOut'}, '-=0.9');
+  } else tl.to(gate, {opacity: 0, duration: 0.6});
+  tl.addLabel('reveal', REDUCED ? '<' : '-=1.0')
+    .fromTo(S, {intro: 0, menY: -1.4, womY: -1.4, camZ: 17}, {intro: 1, menY: 0, womY: 0, camZ: 14, duration: 2.6, ease: 'power3.out'}, 'reveal')
+    .from('.giant span', {yPercent: 18, opacity: 0, stagger: 0.12, duration: 1.8, ease: 'power3.out'}, 'reveal+=0.2')
+    .from('.hero-copy > *', {y: 12, opacity: 0, stagger: 0.12, duration: 1.1, ease: 'power2.out'}, 'reveal+=0.7')
+    .to(['#nav', '#skip'], {opacity: 1, duration: 0.9}, 'reveal+=0.8')
+    .call(() => { gate.remove(); document.body.classList.remove('locked'); lenis && lenis.start(); ScrollTrigger.refresh(); setPace(); guides(); }, null, 'reveal+=1.3');
+}
+
+// ---------- product cards: a little studio per card — drag to turn the stick all the way round
+function cardViewer(cv, isMen) {
+  const r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72;
+  const sc = new THREE.Scene();
+  if (THREE.RoomEnvironment) sc.environment = new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  sc.add(new THREE.AmbientLight(0xffffff, 0.08));
+  const k = new THREE.SpotLight(lin('#ffe8d0'), 0.7, 40, 0.7, 1); k.position.set(-9, 8, 4); sc.add(k);
+  const rm = new THREE.SpotLight(lin('#ffcf9a'), 0.9, 30, 0.6, 1); rm.position.set(5, 6, -6); sc.add(rm);
+  const stick = makeStick(isMen, sc);
+  const cam = new THREE.PerspectiveCamera(30, 0.8, 0.1, 100); cam.position.set(0, 1.6, 12.2); cam.lookAt(0, 0.15, 0);
+  let rot = isMen ? 0.3 : -0.3, tilt = 0, vel = 0, dragging = false, lastX = 0, lastY = 0, idleAt = 0, visible = false;
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  size(); addEventListener('resize', size);
+  cv.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+    vel = dx * 0.012; rot += vel; tilt = Math.max(-0.5, Math.min(0.5, tilt + dy * 0.006)); idleAt = performance.now(); });
+  const up = () => { dragging = false; idleAt = performance.now(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(cv);
+  (function loop(t) { requestAnimationFrame(loop); if (!visible) return;
+    if (!dragging) { vel *= 0.94; rot += vel; if (!REDUCED && t - idleAt > 2500) rot += 0.004; tilt *= 0.95; }
+    stick.rotation.set(tilt, rot, 0); r.render(sc, cam); })(0);
+}
+document.querySelectorAll('[data-notes]').forEach((b) => b.addEventListener('click', () => {
+  const more = b.closest('.body').querySelector('.more'), open = more.hidden;
+  more.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide notes' : 'See notes';
+  if (open && !REDUCED) gsap.from(more, {opacity: 0, y: 8, duration: 0.4, ease: 'power2.out'});
+  ScrollTrigger.refresh();
+}));
+
+// ---------- floating guides: on the "Two sticks" shop -> "Discover HUSH ↓" (into the 3D story);
+// once you're in the story -> "Time to HUSH ↑" (straight back up to the products)
+const disc = document.getElementById('discover'), totop = document.getElementById('totop');
+const go = (target) => { if (lenis) lenis.scrollTo(target, {duration: 1.2}); else document.querySelector(target).scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth'}); };
+disc.addEventListener('click', () => go('#spin')); totop.addEventListener('click', () => go('#shop'));
+function guides() {            // plain position checks: robust no matter how the pinned sections resize the page
+  const upd = () => {
+    const shop = document.getElementById('shop').getBoundingClientRect();
+    const spinBox = document.getElementById('spin').parentElement.getBoundingClientRect();   // the pin spacer = where the story starts
+    disc.classList.toggle('hide', !(shop.top <= innerHeight * 0.55 && shop.bottom > innerHeight * 0.6));
+    totop.classList.toggle('hide', !(spinBox.top <= innerHeight * 0.45));
+  };
+  if (lenis) lenis.on('scroll', upd); addEventListener('scroll', upd, {passive: true}); ScrollTrigger.addEventListener('refresh', upd); upd();
+}
+
+// ---------- skip: jump past the scroll story straight to the products
+const skip = document.getElementById('skip');
+skip.addEventListener('click', () => { if (lenis) lenis.scrollTo('#heat', {duration: 1.2}); else document.getElementById('heat').scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth'}); });
+skip.classList.add('gone');
+ScrollTrigger.create({trigger: '#spin', start: 'top 70%', endTrigger: '#heat', end: 'top 60%', onToggle: (st) => skip.classList.toggle('gone', !st.isActive)});
+
+// ---------- waitlist
+const dlg = document.getElementById('wl');
+document.querySelectorAll('[data-waitlist]').forEach((b) => b.addEventListener('click', () => { dlg.showModal(); dlg.querySelector('input').focus(); }));
+dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+document.querySelectorAll('form[data-join]').forEach((f) => f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = f.email.value.trim(), msg = f.parentElement.querySelector('.msg');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'That email doesn’t look right.'; return; }
+  const btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Adding you…';
+  try {
+    if (WAITLIST_ENDPOINT) { const r = await fetch(WAITLIST_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email})}); if (!r.ok) throw 0; }
+    else { try { const k = 'hush_waitlist'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({email, at: Date.now()}); localStorage.setItem(k, JSON.stringify(a)); } catch (_) {} }
+    msg.textContent = 'You’re on the list. Keep it hush.'; f.reset();
+  } catch (_) { msg.textContent = 'Something went wrong. Try again.'; }
+  btn.disabled = false;
+}));
+
+// ---------- boot: wait for the brand font, build the sticks, then allow entry
+const enterBtn = document.getElementById('enter'); enterBtn.disabled = true; enterBtn.style.opacity = 0.5; enterBtn.textContent = 'LOADING';
+Promise.all(['700 100px Jost', '300 100px Jost', '500 30px Jost', '400 30px Jost', '200 100px Jost'].map((f) => document.fonts.load(f))).then(() => {
+  drawH();
+  men = makeStick(true); women = makeStick(false);
+  // product-card bottles are only built when you scroll near them (keeps the first load light)
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    cardViewer(e.target.querySelector('canvas.viewer'), e.target.dataset.who === 'men'); }), {rootMargin: '600px 0px'});
+  document.querySelectorAll('.card').forEach((c) => io.observe(c));
+  buildScroll();
+  enterBtn.disabled = false; enterBtn.textContent = 'ENTER'; gsap.to(enterBtn, {opacity: 1, duration: 0.6});
+  enterBtn.addEventListener('click', enterSite, {once: true});
+});
+</script>
+</body>
+</html>
