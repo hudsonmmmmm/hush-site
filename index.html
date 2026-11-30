@@ -60,7 +60,7 @@
   .btn.solid:hover, .btn.solid:focus-visible { background: var(--gold); border-color: var(--gold); }
 
   /* ---------- hero: giant flowing letters */
-  #hero { height: 100vh; min-height: 560px; position: relative; overflow: hidden; }
+  #hero { z-index: 2; height: 100vh; min-height: 560px; position: relative; overflow: hidden; }
   .giant { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 2vw; pointer-events: none; }
   .giant span { font: 700 clamp(90px, 19vw, 300px) Jost, sans-serif; line-height: .8; display: inline-block; will-change: transform;
     background-image: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.015) 55%, rgba(255,255,255,.06));
@@ -73,7 +73,7 @@
   @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
   /* ---------- pinned spin */
-  .pin { height: 100vh; position: relative; overflow: hidden; }
+  .pin { height: 100vh; position: relative; overflow: hidden; z-index: 2; }
   .callout { position: absolute; max-width: min(380px, 40vw); opacity: 0; }
   .callout h2 { margin: 0 0 10px; font: 300 clamp(22px, 2.6vw, 38px) Jost, sans-serif; letter-spacing: .08em; line-height: 1.05; text-wrap: balance; }
   .callout p { margin: 0; font: 300 clamp(14px, 1.25vw, 17px)/1.6 Jost, sans-serif; color: #b8b0a4; }
@@ -177,6 +177,10 @@
   #shop::after { top: 100%; background: linear-gradient(to top, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
     -webkit-mask-image: linear-gradient(to top, transparent, #000 70%); mask-image: linear-gradient(to top, transparent, #000 70%); }
   body.viewing #shop::after { display: none; }
+  #heat::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 30vh; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); mask-image: linear-gradient(to bottom, transparent, #000 70%); }
   .pill { position: fixed; z-index: 24; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px 0 26px; border-radius: 999px; cursor: pointer;
     font: 500 11px Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--pearl);
@@ -317,9 +321,6 @@
     <div class="callout R T" data-c="1"><span class="n">02</span><h2>No baking soda.</h2><p>The ingredient behind most "natural deodorant" rashes. Left out on purpose.</p></div>
     <div class="callout L B" data-c="2"><span class="n">03</span><h2>Made for 110°F.</h2><p>Built in Phoenix, tested where summer actually means it.</p></div>
     <div class="callout R B" data-c="3"><span class="n">04</span><h2>No white marks.</h2><p>The men's stick goes on clear. Nothing chalky on your skin, nothing on your black tee, nothing on the inside of your shirt.</p></div>
-  </section>
-
-  <section id="pair" class="pin">
     <div class="pair-title"><span class="eyebrow">Two scents · quiet on purpose</span><h2>Light enough to sit under your cologne or perfume.</h2></div>
     <div class="notes men"><span class="who">Men's</span><h3 class="foil-pearl">SANDALWOOD<br>&amp; BERGAMOT</h3>
       <ol style="margin-top:16px"><li><b>TOP</b>Bergamot, a touch of neroli</li><li><b>HEART</b>Soft lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol></div>
@@ -577,12 +578,12 @@ gsap.ticker.add(() => frame(performance.now()));
 
 // PACE: fast while travelling between things; when a block of words is on screen, scrolling slows so it can be read.
 // Keep scrolling hard and it pushes through; once the words are gone it's fast again.
-const READ = {spin: [[1.3, 1.8], [2.3, 2.8], [3.3, 3.8], [4.3, 4.8]], pair: [[1.05, 2.75]]};
-const reading = {spin: false, pair: false};
+const READ = {spin: [[1.2, 1.8], [2.2, 2.8], [3.2, 3.8], [4.2, 4.8], [6.0, 8.0]]};
+const reading = {spin: false};
 let paceTarget = 1.6, paceNow = 1.6;
 function setPace() {
   if (!lenis) return;
-  const slow = reading.spin || reading.pair, push = Math.abs(lenis.velocity || 0) > 38;
+  const slow = reading.spin, push = Math.abs(lenis.velocity || 0) > 38;
   paceTarget = slow && !push ? 0.5 : 1.6;
 }
 if (lenis) gsap.ticker.add(() => {            // glide between speeds — never an abrupt change you can feel
@@ -603,7 +604,7 @@ function buildScroll() {
   gsap.to('.hero-copy', {opacity: 0, y: -30, ease: 'none', scrollTrigger: {trigger: '#hero', start: '25% top', end: '70% top', scrub: true}});
 
   // spin: page locks; the men's stick takes centre stage and turns a full circle (front -> side HUSH -> ingredients -> front)
-  const spin = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top top', end: '+=170%', pin: true, scrub,
+  const spin = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top top', end: '+=320%', pin: true, scrub,
     onUpdate: (st) => readPace('spin', st.progress * spin.duration()), onLeave: () => readPace('spin', -1), onLeaveBack: () => readPace('spin', -1)}});
   spin.to(S, {menX: 0, womX: 7, womY: -1, camZ: 10.2, camY: 0.5, spinIdle: 0, duration: 1, ease: 'sine.inOut'}, 0)
       .to(S, {menRot: Math.PI * 2, duration: 3.85, ease: 'none'}, 1)
@@ -613,16 +614,16 @@ function buildScroll() {
         .to(el, {opacity: 0, y: -14, duration: 0.4, ease: 'sine.in'}, 1.6 + i);
   });
 
-  // pair: the women's stick glides in beside him, scent notes appear
-  const pair = gsap.timeline({scrollTrigger: {trigger: '#pair', start: 'top top', end: '+=130%', pin: true, scrub,
-    onUpdate: (st) => readPace('pair', st.progress * pair.duration()), onLeave: () => readPace('pair', -1), onLeaveBack: () => readPace('pair', -1)}});
-  pair.to(S, {menX: -1.15, womX: 1.15, womY: 0, camZ: 12.5, camY: 0.8, womRot: Math.PI * 2, menRot: Math.PI * 2, duration: 1.4, ease: 'power3.inOut'}, 0)
-      .to('.pair-title', {opacity: 1, y: 0, duration: 0.5}, 0.6)
-      .fromTo('.notes.men', {opacity: 0, x: NARROW() ? 0 : -30}, {opacity: 1, x: 0, duration: 0.5}, 1.2)
-      .fromTo('.notes.women', {opacity: 0, x: NARROW() ? 0 : 30}, {opacity: 1, x: 0, duration: 0.5}, 1.45)
-      .to(S, {menRot: Math.PI * 2 + 0.35, womRot: Math.PI * 2 - 0.35, duration: 1, ease: 'sine.inOut'}, 1.6)
-      .to({}, {duration: 0.3});
-
+  // ...same locked scene continues: the women's stick glides in beside him, scent notes appear, then the words
+  // fade themselves out BEFORE the page moves on (so the mist never sits on top of any letters)
+  const P = 5.0;
+  spin.to(S, {menX: -1.15, womX: 1.15, womY: 0, camZ: 12.5, camY: 0.8, womRot: Math.PI * 2, menRot: Math.PI * 4, duration: 1.4, ease: 'sine.inOut'}, P)
+      .fromTo('.pair-title', {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.5, ease: 'sine.out'}, P + 0.6)
+      .fromTo('.notes.men', {opacity: 0, x: NARROW() ? 0 : -20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.1)
+      .fromTo('.notes.women', {opacity: 0, x: NARROW() ? 0 : 20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.3)
+      .to(S, {menRot: Math.PI * 4 + 0.35, womRot: Math.PI * 2 - 0.35, duration: 1, ease: 'sine.inOut'}, P + 1.5)
+      .to(['.pair-title', '.notes'], {opacity: 0, y: -10, duration: 0.5, ease: 'sine.in'}, P + 3.0)
+      .to({}, {duration: 0.2});
 
   // the 3D stage fades away as the solid sections slide up over it
   gsap.to(S, {fade: 0, ease: 'none', scrollTrigger: {trigger: '#heat', start: 'top 90%', end: 'top 30%', scrub: true}});
