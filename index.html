@@ -489,7 +489,8 @@ function makeStick(men, sc) {
   const plastic = lin(men ? '#151516' : '#d6cfc3'), env = men ? 0.8 : 0.4;
   const matte = new THREE.MeshPhysicalMaterial({color: plastic, roughness: 0.78, metalness: 0, envMapIntensity: env, side: THREE.DoubleSide});
   const bodyMat = new THREE.MeshPhysicalMaterial({roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: env});
-  const t = LABELS[men] || (LABELS[men] = labelMaps(men, 'cLeft2'));   // build each label once, share it bodyMat.map = t.map; bodyMat.roughnessMap = t.rough; bodyMat.metalnessMap = t.metal; bodyMat.clearcoatMap = t.coat;
+  const t = LABELS[men] || (LABELS[men] = labelMaps(men, 'cLeft2'));   // build each label once, share it
+  bodyMat.map = t.map; bodyMat.roughnessMap = t.rough; bodyMat.metalnessMap = t.metal; bodyMat.clearcoatMap = t.coat;
   const capMat = new THREE.MeshPhysicalMaterial({color: plastic, roughness: 0.62, metalness: 0, envMapIntensity: env});
   const metal = new THREE.MeshPhysicalMaterial({color: lin(men ? '#d9dce0' : '#d8b46a'), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, side: THREE.DoubleSide});
   const hMetal = new THREE.MeshPhysicalMaterial({color: lin(men ? '#d9dce0' : '#d8b46a'), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, alphaMap: hTex, transparent: true, depthWrite: false});
