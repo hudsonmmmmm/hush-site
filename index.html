@@ -94,7 +94,8 @@
   .pair-title h2 { margin: 10px 0 0; font: 300 clamp(20px, 2.4vw, 34px) Jost, sans-serif; letter-spacing: .1em; text-wrap: balance; }
 
   /* ---------- marquee */
-  #heat { padding: 18vh 0 14vh; overflow: hidden; position: relative; }
+  #heat { padding: 34vh 0 14vh; overflow: hidden; position: relative; z-index: 1;
+    background: linear-gradient(to bottom, rgba(11,10,9,0) 0, rgba(11,10,9,.6) 14vh, var(--ink) 30vh); }
   .row { white-space: nowrap; font: 200 clamp(38px, 6.5vw, 104px) Jost, sans-serif; letter-spacing: .04em; line-height: 1.05; will-change: transform; }
   .row { overflow: hidden; }
   .row .belt { display: flex; width: max-content; animation: belt 32s linear infinite; }
@@ -129,6 +130,7 @@
   .card .view-btn, .card .mnav, .card .disc-inline { display: none; }
   .pill.disc-inline { position: static; transform: none; animation: none; justify-self: center; margin-top: 6px; }
   .card .more { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
+  .card .more h4 { margin: 6px 0 -4px; font: 500 11px Jost, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
   .card .more p { margin: 0; color: #c8c0b3; font: 300 15px/1.7 Jost, sans-serif; }
   .card .more ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
   .card .more li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font: 300 14px/1.5 Jost, sans-serif; color: #c8c0b3; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -177,10 +179,6 @@
   #shop::after { top: 100%; background: linear-gradient(to top, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
     -webkit-mask-image: linear-gradient(to top, transparent, #000 70%); mask-image: linear-gradient(to top, transparent, #000 70%); }
   body.viewing #shop::after { display: none; }
-  #heat::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 30vh; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); mask-image: linear-gradient(to bottom, transparent, #000 70%); }
   .pill { position: fixed; z-index: 24; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px 0 26px; border-radius: 999px; cursor: pointer;
     font: 500 11px Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--pearl);
@@ -286,8 +284,16 @@
             <div class="spec"><span>2.6 oz · 75 g</span><span>Clear · no white marks</span></div>
             <div class="actions"><button class="btn" data-notes aria-expanded="false">See notes</button><button class="btn solid" data-waitlist>Join waitlist</button></div>
             <div class="more" hidden>
-              <p>It opens like a cold shower on a hot morning: bright bergamot and a breath of neroli, clean and awake. As the day heats up it settles into something smoother, soft lavender and iris, the quiet, expensive kind of fresh you'd catch on a well-cut shirt. By evening it's warm sandalwood, white musk and a trace of amber, sitting close to your skin.</p>
-              <p>It isn't loud and it won't fight your cologne. It's the reason someone leans in a little closer and asks what you're wearing.</p>
+              <h4>The scent</h4>
+              <p>Sandalwood &amp; Bergamot is built the way a good cologne is: it changes as the day goes on, and it stays close to you instead of filling the room.</p>
+              <h4>The first hour · bergamot &amp; neroli</h4>
+              <p>It opens bright and cold, like stepping out of a shower on a hot morning. Bergamot gives it that clean citrus snap, the kind you'd find in a barbershop or an expensive hotel, and a touch of neroli (orange blossom) keeps it fresh instead of sweet.</p>
+              <h4>Through the day · lavender &amp; iris</h4>
+              <p>As your body heats up, the citrus settles into soft lavender and iris. This is the polished part, the clean, put-together smell of a freshly pressed shirt. It's what keeps you smelling like you have it handled at 3pm in 110° heat.</p>
+              <h4>By evening · sandalwood, white musk &amp; amber</h4>
+              <p>Late in the day it dries down warm. Creamy sandalwood, a clean white musk and just a trace of amber. It sits right on your skin, the kind of scent someone only notices when they're close.</p>
+              <h4>Wear it with</h4>
+              <p>Everything. It's light enough to sit under your cologne without fighting it, and good enough to wear on its own.</p>
               <ol><li><b>TOP</b>Bergamot, neroli</li><li><b>HEART</b>Lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol>
             </div>
             <div class="mnav bottom"><button data-back>← Back</button><button data-switch>View women's →</button></div>
@@ -304,8 +310,16 @@
             <div class="spec"><span>2.6 oz · 75 g</span><span>Aluminum-free</span></div>
             <div class="actions"><button class="btn" data-notes aria-expanded="false">See notes</button><button class="btn solid" data-waitlist>Join waitlist</button></div>
             <div class="more" hidden>
-              <p>Most deodorants show up with a loud scent of their own and end up fighting your perfume. Clean Linen doesn't. It smells like sheets just off the line: airy fresh laundry, a soft powdery floral, and a cashmere-soft musk that sits quietly underneath whatever you wear.</p>
-              <p>You stay fresh from morning to night, and your perfume still gets the compliment.</p>
+              <h4>The scent</h4>
+              <p>Clean Linen was made to be the quietest thing you wear. It keeps you smelling fresh, and it leaves the spotlight for your perfume.</p>
+              <h4>The first hour · airy fresh laundry</h4>
+              <p>It opens like sheets just pulled off the line on a breezy day: crisp, airy and clean. Not soapy, not sharp, just that fresh-laundry feeling everyone loves.</p>
+              <h4>Through the day · a soft powdery floral</h4>
+              <p>As you warm up it softens into a gentle powdery floral, the soft, comforting kind, never perfumey. It keeps you feeling fresh from the morning coffee run to the end of the night.</p>
+              <h4>By evening · cashmere musk</h4>
+              <p>It settles into a warm, cashmere-soft musk that sits close to your skin, like a favorite sweater.</p>
+              <h4>Wear it with</h4>
+              <p>Your perfume. Most deodorants show up with a loud scent of their own and end up clashing with what you chose. Clean Linen sits quietly underneath, so your perfume still gets the compliment.</p>
               <ol><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol>
             </div>
             <div class="mnav bottom"><button data-back>← Back</button><button data-switch>← View men's</button></div>
@@ -328,7 +342,7 @@
       <ol style="margin-top:16px"><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol></div>
   </section>
 
-  <section id="heat" class="solid-bg">
+  <section id="heat">
     <div class="row r1" aria-label="110 degrees, the gym, a hot car, August"><div class="belt"><span>110°F<i class="dot">·</i><b class="g">THE GYM</b><i class="dot">·</i>A HOT CAR<i class="dot">·</i><b class="g">AUGUST</b><i class="dot">·</i></span><span aria-hidden="true">110°F<i class="dot">·</i><b class="g">THE GYM</b><i class="dot">·</i>A HOT CAR<i class="dot">·</i><b class="g">AUGUST</b><i class="dot">·</i></span></div></div>
     <div class="row r2" aria-label="first dates, door to door, leg day"><div class="belt rev"><span><b class="g">FIRST DATES</b><i class="dot">·</i>DOOR TO DOOR<i class="dot">·</i><b class="g">LEG DAY</b><i class="dot">·</i></span><span aria-hidden="true"><b class="g">FIRST DATES</b><i class="dot">·</i>DOOR TO DOOR<i class="dot">·</i><b class="g">LEG DAY</b><i class="dot">·</i></span></div></div>
     <p class="heat-copy">Most people never find a deodorant they actually like. They just grab whatever's on the shelf. HUSH is for the ones who sweat, and still want to smell like nothing happened.</p>
@@ -622,11 +636,10 @@ function buildScroll() {
       .fromTo('.notes.men', {opacity: 0, x: NARROW() ? 0 : -20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.1)
       .fromTo('.notes.women', {opacity: 0, x: NARROW() ? 0 : 20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.3)
       .to(S, {menRot: Math.PI * 4 + 0.35, womRot: Math.PI * 2 - 0.35, duration: 1, ease: 'sine.inOut'}, P + 1.5)
-      .to(['.pair-title', '.notes'], {opacity: 0, y: -10, duration: 0.5, ease: 'sine.in'}, P + 3.0)
-      .to({}, {duration: 0.2});
+      .to({}, {duration: 0.6});
 
   // the 3D stage fades away as the solid sections slide up over it
-  gsap.to(S, {fade: 0, ease: 'none', scrollTrigger: {trigger: '#heat', start: 'top 90%', end: 'top 30%', scrub: true}});
+  gsap.to(S, {fade: 0, ease: 'none', scrollTrigger: {trigger: '#heat', start: 'top bottom', end: 'top 10%', scrub: true}});
 
   // marquee = CSS conveyor belt (loops forever)
 
