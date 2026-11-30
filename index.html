@@ -125,7 +125,8 @@
   .card .pitch { margin: 0; color: #c8c0b3; font: 300 15px/1.6 Jost, sans-serif; }
   .card .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .card .actions .btn { width: auto; padding: 0 12px 0 16px; }
-  .card .view-btn, .card .mnav { display: none; }
+  .card .view-btn, .card .mnav, .card .disc-inline { display: none; }
+  .pill.disc-inline { position: static; transform: none; animation: none; justify-self: center; margin-top: 6px; }
   .card .more { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
   .card .more p { margin: 0; color: #c8c0b3; font: 300 15px/1.7 Jost, sans-serif; }
   .card .more ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -209,6 +210,7 @@
     .card.expanded { cursor: default; }
     .card.expanded .view-btn { display: none; }
     .card.expanded .mnav { display: flex; justify-content: space-between; gap: 12px; margin: -6px 0 4px; }
+    .card.expanded .disc-inline { display: inline-flex; }
     .card.expanded .mnav.bottom { margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 6px; }
     /* while a stick is open, the page ends at its description: no 3D story underneath */
     body.viewing main > :not(#hero):not(#shop), body.viewing footer, body.viewing #discover, body.viewing #totop, body.viewing #skip { display: none !important; }
@@ -275,6 +277,7 @@
               <ol><li><b>TOP</b>Bergamot, neroli</li><li><b>HEART</b>Lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol>
             </div>
             <div class="mnav bottom"><button data-back>← Back</button><button data-switch>View women's →</button></div>
+            <button class="pill disc-inline" data-discover>Discover HUSH <span class="ar">↓</span></button>
           </div>
         </article>
         <article class="card" data-who="women">
@@ -293,6 +296,7 @@
               <ol><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol>
             </div>
             <div class="mnav bottom"><button data-back>← Back</button><button data-switch>← View men's</button></div>
+            <button class="pill disc-inline" data-discover>Discover HUSH <span class="ar">↓</span></button>
           </div>
         </article>
       </div>
@@ -663,17 +667,19 @@ function cardViewer(cv, isMen) {
 }
 // phone shop: open one stick full width, go back, or switch to the other
 const cardsEl = document.querySelector('.cards'), allCards = [...document.querySelectorAll('.card')];
-function showCard(card) {
+function showCard(card, scroll = true) {
   allCards.forEach((c) => c.classList.toggle('expanded', c === card));
   cardsEl.classList.toggle('has-open', !!card);
   document.body.classList.toggle('viewing', !!card);
   dispatchEvent(new Event('resize')); ScrollTrigger.refresh();
-  if (lenis) lenis.scrollTo(cardsEl, {offset: -90, duration: 0.6}); else cardsEl.scrollIntoView({behavior: 'smooth'});
+  if (scroll) { if (lenis) lenis.scrollTo(cardsEl, {offset: -90, duration: 0.6}); else cardsEl.scrollIntoView({behavior: 'smooth'}); }
   if (card && !REDUCED) gsap.from(card, {opacity: 0, y: 10, duration: 0.35, ease: 'power2.out'});
 }
 allCards.forEach((card) => {
   card.addEventListener('click', (e) => { if (!NARROW() || card.classList.contains('expanded') || (e.target.closest('button') && !e.target.closest('[data-view]'))) return; showCard(card); });
   card.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); showCard(null); }));
+  card.querySelectorAll('[data-discover]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); showCard(null, false);
+    requestAnimationFrame(() => { if (lenis) lenis.scrollTo('#spin', {duration: 1.2}); else document.getElementById('spin').scrollIntoView({behavior: 'smooth'}); }); }));
   card.querySelectorAll('[data-switch]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); showCard(allCards.find((c) => c !== card)); }));
 });
 addEventListener('resize', () => { if (!NARROW() && cardsEl.classList.contains('has-open')) { allCards.forEach((c) => c.classList.remove('expanded')); cardsEl.classList.remove('has-open'); document.body.classList.remove('viewing'); ScrollTrigger.refresh(); } });
