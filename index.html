@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HUSH — Deodorant</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="description" content="HUSH. Aluminum-free, baking-soda-free deodorant made for the heat. Join the waitlist.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;700&display=swap">
 <style>
@@ -593,7 +595,7 @@ gsap.ticker.add(() => frame(performance.now()));
 
 // PACE: fast while travelling between things; when a block of words is on screen, scrolling slows so it can be read.
 // Keep scrolling hard and it pushes through; once the words are gone it's fast again.
-const READ = {spin: [[1.2, 1.8], [2.2, 2.8], [3.2, 3.8], [4.2, 4.8], [6.0, 8.0]]};
+const READ = {spin: [[1.2, 1.8], [2.2, 2.8], [3.2, 3.8], [4.2, 4.8], [6.0, 9.6]]};
 const reading = {spin: false};
 let paceTarget = 1.6, paceNow = 1.6;
 function setPace() {
@@ -619,9 +621,9 @@ function buildScroll() {
   gsap.to('.hero-copy', {opacity: 0, y: -30, ease: 'none', scrollTrigger: {trigger: '#hero', start: '25% top', end: '70% top', scrub: true}});
 
   // spin: page locks; the men's stick takes centre stage and turns a full circle (front -> side HUSH -> ingredients -> front)
-  const spin = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top top', end: '+=320%', pin: true, scrub,
+  const spin = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top top', end: '+=380%', pin: true, scrub,
     onUpdate: (st) => readPace('spin', st.progress * spin.duration()), onLeave: () => readPace('spin', -1), onLeaveBack: () => readPace('spin', -1)}});
-  spin.to(S, {menX: 0, womX: 7, womY: -1, womRot: 0.9, camZ: 10.2, camY: 0.5, spinIdle: 0, duration: 1, ease: 'sine.inOut'}, 0)
+  spin.to(S, {menX: 0, womX: 7, womY: 0, womRot: 0.9, camZ: 10.2, camY: 0.5, spinIdle: 0, duration: 1, ease: 'sine.inOut'}, 0)
       .to(S, {menRot: Math.PI * 2, duration: 3.85, ease: 'none'}, 1)
       .to(S, {menS: 1.08, duration: 1.92, ease: 'sine.inOut', yoyo: true, repeat: 1}, 1);
   document.querySelectorAll('#spin .callout').forEach((el, i) => {
@@ -637,7 +639,7 @@ function buildScroll() {
       .fromTo('.notes.men', {opacity: 0, x: NARROW() ? 0 : -20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.1)
       .fromTo('.notes.women', {opacity: 0, x: NARROW() ? 0 : 20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.3)
       .to(S, {menRot: Math.PI * 2 + 0.35, womRot: -0.35, duration: 1, ease: 'sine.inOut'}, P + 1.5)
-      .to({}, {duration: 0.6});
+      .to({}, {duration: 2.2});
 
   // the 3D stage fades away as the solid sections slide up over it
   gsap.to(S, {fade: 0, ease: 'none', scrollTrigger: {trigger: '#heat', start: 'top bottom', end: 'top 10%', scrub: true}});
