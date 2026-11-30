@@ -129,6 +129,7 @@
   .card .actions .btn { width: auto; padding: 0 12px 0 16px; }
   .card .view-btn, .card .mnav, .card .disc-inline { display: none; }
   .pill.disc-inline { position: static; transform: none; animation: none; justify-self: center; margin-top: 6px; }
+  .card .more[hidden] { display: none !important; }
   .card .more { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
   .card .more h4 { margin: 6px 0 -4px; font: 500 11px Jost, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
   .card .more p { margin: 0; color: #c8c0b3; font: 300 15px/1.7 Jost, sans-serif; }
@@ -608,7 +609,7 @@ if (lenis) gsap.ticker.add(() => {            // glide between speeds — never 
 function readPace(which, t) { reading[which] = t >= 0 && READ[which].some(([a, b]) => t >= a && t <= b); setPace(); }
 
 function buildScroll() {
-  const scrub = REDUCED ? true : 1.2;
+  const scrub = REDUCED ? true : 0.7;
   // hero: giant letters drift apart at different speeds and fade as you scroll; sticks rise and the camera pushes in
   const speeds = [-60, -150, -95, -190];
   document.querySelectorAll('.giant span').forEach((el, i) => {
@@ -620,7 +621,7 @@ function buildScroll() {
   // spin: page locks; the men's stick takes centre stage and turns a full circle (front -> side HUSH -> ingredients -> front)
   const spin = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top top', end: '+=320%', pin: true, scrub,
     onUpdate: (st) => readPace('spin', st.progress * spin.duration()), onLeave: () => readPace('spin', -1), onLeaveBack: () => readPace('spin', -1)}});
-  spin.to(S, {menX: 0, womX: 7, womY: -1, camZ: 10.2, camY: 0.5, spinIdle: 0, duration: 1, ease: 'sine.inOut'}, 0)
+  spin.to(S, {menX: 0, womX: 7, womY: -1, womRot: 0.9, camZ: 10.2, camY: 0.5, spinIdle: 0, duration: 1, ease: 'sine.inOut'}, 0)
       .to(S, {menRot: Math.PI * 2, duration: 3.85, ease: 'none'}, 1)
       .to(S, {menS: 1.08, duration: 1.92, ease: 'sine.inOut', yoyo: true, repeat: 1}, 1);
   document.querySelectorAll('#spin .callout').forEach((el, i) => {
@@ -631,11 +632,11 @@ function buildScroll() {
   // ...same locked scene continues: the women's stick glides in beside him, scent notes appear, then the words
   // fade themselves out BEFORE the page moves on (so the mist never sits on top of any letters)
   const P = 5.0;
-  spin.to(S, {menX: -1.15, womX: 1.15, womY: 0, camZ: 12.5, camY: 0.8, womRot: Math.PI * 2, menRot: Math.PI * 4, duration: 1.4, ease: 'sine.inOut'}, P)
+  spin.to(S, {menX: -1.15, womX: 1.15, womY: 0, camZ: 12.5, camY: 0.8, womRot: 0, menRot: Math.PI * 2 + 0.2, duration: 1.4, ease: 'sine.inOut'}, P)
       .fromTo('.pair-title', {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.5, ease: 'sine.out'}, P + 0.6)
       .fromTo('.notes.men', {opacity: 0, x: NARROW() ? 0 : -20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.1)
       .fromTo('.notes.women', {opacity: 0, x: NARROW() ? 0 : 20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.3)
-      .to(S, {menRot: Math.PI * 4 + 0.35, womRot: Math.PI * 2 - 0.35, duration: 1, ease: 'sine.inOut'}, P + 1.5)
+      .to(S, {menRot: Math.PI * 2 + 0.35, womRot: -0.35, duration: 1, ease: 'sine.inOut'}, P + 1.5)
       .to({}, {duration: 0.6});
 
   // the 3D stage fades away as the solid sections slide up over it
