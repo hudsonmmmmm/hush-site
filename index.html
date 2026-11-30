@@ -125,6 +125,7 @@
   .card .pitch { margin: 0; color: #c8c0b3; font: 300 15px/1.6 Jost, sans-serif; }
   .card .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .card .actions .btn { width: auto; padding: 0 12px 0 16px; }
+  .card .view-btn, .card .mnav { display: none; }
   .card .more { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
   .card .more p { margin: 0; color: #c8c0b3; font: 300 15px/1.7 Jost, sans-serif; }
   .card .more ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -196,6 +197,19 @@
     .pair-title { top: 11vh; }
     .callout h2 { font-size: 24px; } .callout p { font-size: 14px; }
     .card .actions { grid-template-columns: 1fr; }
+    /* phone shop: two tiles side by side -> tap one to open it full width -> back / switch */
+    .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { border-radius: 16px; cursor: pointer; }
+    .card:not(.expanded) .body, .card:not(.expanded) .drag { display: none; }
+    .card:not(.expanded) .shot .tag { top: 12px; left: 12px; font-size: 9px; letter-spacing: .3em; }
+    .card .view-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--pearl);
+      font: 500 10px Jost, sans-serif; letter-spacing: .28em; text-transform: uppercase; cursor: pointer; }
+    .cards.has-open { grid-template-columns: 1fr; }
+    .cards.has-open .card:not(.expanded) { display: none; }
+    .card.expanded { cursor: default; }
+    .card.expanded .view-btn { display: none; }
+    .card.expanded .mnav { display: flex; justify-content: space-between; gap: 12px; margin: -6px 0 4px; }
+    .mnav button { min-height: 44px; background: none; border: 0; color: var(--gold); font: 500 11px Jost, sans-serif; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; padding: 0; }
     .hero-copy { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     .notes li { grid-template-columns: 1fr; gap: 2px; font-size: 13px; }
   }
@@ -243,7 +257,9 @@
       <div class="cards">
         <article class="card" data-who="men">
           <div class="shot"><span class="eyebrow tag">For men</span><canvas class="viewer" aria-label="HUSH men's stick, drag to turn it"></canvas><span class="drag">Drag to turn</span></div>
+          <button class="view-btn" data-view>View men's</button>
           <div class="body">
+            <div class="mnav"><button data-back>← Back</button><button data-switch>View women's →</button></div>
             <div class="top"><h3>HUSH</h3><span class="price">$16</span></div>
             <span class="scent">SANDALWOOD &amp; BERGAMOT</span>
             <p class="pitch">Made for men who want to smell like they have it together, even when it's 110° out. It goes on clear, so there are <strong>no white marks</strong>: not on your pits, not on your black tee.</p>
@@ -258,7 +274,9 @@
         </article>
         <article class="card" data-who="women">
           <div class="shot"><span class="eyebrow tag">For women</span><canvas class="viewer" aria-label="HUSH women's stick, drag to turn it"></canvas><span class="drag">Drag to turn</span></div>
+          <button class="view-btn" data-view>View women's</button>
           <div class="body">
+            <div class="mnav"><button data-back>← Back</button><button data-switch>← View men's</button></div>
             <div class="top"><h3>HUSH</h3><span class="price">$16</span></div>
             <span class="scent">CLEAN LINEN</span>
             <p class="pitch">Made for women who want their perfume to be what people notice, and still feel fresh all day.</p>
@@ -637,6 +655,22 @@ function cardViewer(cv, isMen) {
     if (!dragging) { vel *= 0.94; rot += vel; if (!REDUCED && t - idleAt > 2500) rot += 0.004; tilt *= 0.95; }
     stick.rotation.set(tilt, rot, 0); r.render(sc, cam); })(0);
 }
+// phone shop: open one stick full width, go back, or switch to the other
+const cardsEl = document.querySelector('.cards'), allCards = [...document.querySelectorAll('.card')];
+function showCard(card) {
+  allCards.forEach((c) => c.classList.toggle('expanded', c === card));
+  cardsEl.classList.toggle('has-open', !!card);
+  dispatchEvent(new Event('resize')); ScrollTrigger.refresh();
+  if (lenis) lenis.scrollTo(cardsEl, {offset: -90, duration: 0.6}); else cardsEl.scrollIntoView({behavior: 'smooth'});
+  if (card && !REDUCED) gsap.from(card, {opacity: 0, y: 10, duration: 0.35, ease: 'power2.out'});
+}
+allCards.forEach((card) => {
+  card.addEventListener('click', (e) => { if (!NARROW() || card.classList.contains('expanded') || (e.target.closest('button') && !e.target.closest('[data-view]'))) return; showCard(card); });
+  card.querySelector('[data-back]').addEventListener('click', (e) => { e.stopPropagation(); showCard(null); });
+  card.querySelector('[data-switch]').addEventListener('click', (e) => { e.stopPropagation(); showCard(allCards.find((c) => c !== card)); });
+});
+addEventListener('resize', () => { if (!NARROW() && cardsEl.classList.contains('has-open')) { allCards.forEach((c) => c.classList.remove('expanded')); cardsEl.classList.remove('has-open'); } });
+
 document.querySelectorAll('[data-notes]').forEach((b) => b.addEventListener('click', () => {
   const more = b.closest('.body').querySelector('.more'), open = more.hidden;
   more.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide notes' : 'See notes';
