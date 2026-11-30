@@ -136,6 +136,9 @@
   .card .more h4 { margin: 6px 0 -4px; font: 500 11px Jost, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
   .card .more p { margin: 0; color: #c8c0b3; font: 300 15px/1.7 Jost, sans-serif; }
   .card .more ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+  .card .pyramid { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .card .pyramid li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font: 300 14px/1.5 Jost, sans-serif; color: #c8c0b3; border-top: 1px solid var(--line); padding-top: 8px; }
+  .card .pyramid li b { font: 500 10px Jost, sans-serif; letter-spacing: .3em; color: var(--gold); padding-top: 3px; }
   .card .more li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font: 300 14px/1.5 Jost, sans-serif; color: #c8c0b3; border-top: 1px solid var(--line); padding-top: 8px; }
   .card .more li b { font: 500 10px Jost, sans-serif; letter-spacing: .3em; color: var(--gold); padding-top: 3px; }
   .card .shot .tag { position: absolute; top: 18px; left: 18px; }
@@ -175,8 +178,7 @@
   dialog .x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--mute); font: 300 26px Jost, sans-serif; cursor: pointer; }
 
   .solid-bg { background: var(--ink); position: relative; z-index: 1; }
-  #shop::before, #shop::after { content: ""; position: absolute; left: 0; right: 0; height: 34vh; pointer-events: none;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #shop::before, #shop::after { content: ""; position: absolute; left: 0; right: 0; height: 34vh; pointer-events: none; }
   #shop::before { bottom: 100%; background: linear-gradient(to bottom, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); mask-image: linear-gradient(to bottom, transparent, #000 70%); }
   #shop::after { top: 100%; background: linear-gradient(to top, rgba(11,10,9,0) 0%, rgba(11,10,9,.55) 55%, var(--ink) 100%);
@@ -197,6 +199,26 @@
   .skip { position: fixed; z-index: 25; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); opacity: 0; transition: opacity .3s, background .25s, color .25s; }
   .skip.gone { opacity: 0 !important; pointer-events: none; }
 
+  /* ---------- story: normal scrolling beats over the fixed 3D stage (nothing ever locks) */
+  .story3d { position: relative; z-index: 2; }
+  .beat { min-height: 95vh; display: flex; align-items: center; padding-inline: max(24px, 7vw); }
+  .beat.R { justify-content: flex-end; }
+  #spin .callout { position: relative; inset: auto; opacity: 1; max-width: min(400px, 40vw); }
+  .beat.R .callout { text-align: right; }
+  .pairbeat { min-height: 165vh; display: block; padding-top: 14vh; }
+  #spin .pair-title { position: relative; top: auto; opacity: 1; text-align: center; }
+  .pair-notes { margin-top: 38vh; display: grid; grid-template-columns: minmax(0, 270px) 1fr minmax(0, 270px); align-items: start; }
+  #spin .notes { position: relative; top: auto; left: auto; right: auto; bottom: auto; transform: none; width: auto; opacity: 1; }
+  #spin .notes ol { margin-top: 16px; }
+  #spin .notes h3, #spin .callout h2, #spin .pair-title h2 { text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+  @media (max-width: 760px) {
+    .beat { align-items: flex-start; padding-top: 12vh; min-height: 90vh; }
+    .beat.R { justify-content: flex-start; } .beat.R .callout { text-align: left; }
+    #spin .callout { max-width: 100%; }
+    .pair-notes { margin-top: 52vh; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pair-notes .gap { display: none; }
+    #spin .notes.women { text-align: right; }
+  }
   @media (max-width: 760px) {
     .story { grid-template-columns: 1fr; }
     .callout { max-width: calc(100vw - 48px); }
@@ -285,6 +307,7 @@
             <span class="scent">SANDALWOOD &amp; BERGAMOT</span>
             <p class="pitch">Made for men who want to smell like they have it together, even when it's 110° out. It goes on clear, so there are <strong>no white marks</strong>: not on your pits, not on your black tee.</p>
             <div class="spec"><span>2.6 oz · 75 g</span><span>Clear · no white marks</span></div>
+            <ol class="pyramid"><li><b>TOP</b>Bergamot, neroli</li><li><b>HEART</b>Lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol>
             <div class="actions"><button class="btn" data-notes aria-expanded="false">See notes</button><button class="btn solid" data-waitlist>Join waitlist</button></div>
             <div class="more" hidden>
               <h4>The scent</h4>
@@ -297,7 +320,6 @@
               <p>Late in the day it dries down warm. Creamy sandalwood, a clean white musk and just a trace of amber. It sits right on your skin, the kind of scent someone only notices when they're close.</p>
               <h4>Wear it with</h4>
               <p>Everything. It's light enough to sit under your cologne without fighting it, and good enough to wear on its own.</p>
-              <ol><li><b>TOP</b>Bergamot, neroli</li><li><b>HEART</b>Lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol>
             </div>
             <div class="mnav bottom"><button data-back>← Back</button><button data-switch>View women's →</button></div>
             <button class="pill disc-inline" data-discover>Discover HUSH <span class="ar">↓</span></button>
@@ -311,6 +333,7 @@
             <span class="scent">CLEAN LINEN</span>
             <p class="pitch">Made for women who want their perfume to be what people notice, and still feel fresh all day.</p>
             <div class="spec"><span>2.6 oz · 75 g</span><span>Aluminum-free</span></div>
+            <ol class="pyramid"><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol>
             <div class="actions"><button class="btn" data-notes aria-expanded="false">See notes</button><button class="btn solid" data-waitlist>Join waitlist</button></div>
             <div class="more" hidden>
               <h4>The scent</h4>
@@ -323,7 +346,6 @@
               <p>It settles into a warm, cashmere-soft musk that sits close to your skin, like a favorite sweater.</p>
               <h4>Wear it with</h4>
               <p>Your perfume. Most deodorants show up with a loud scent of their own and end up clashing with what you chose. Clean Linen sits quietly underneath, so your perfume still gets the compliment.</p>
-              <ol><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol>
             </div>
             <div class="mnav bottom"><button data-back>← Back</button><button data-switch>← View men's</button></div>
             <button class="pill disc-inline" data-discover>Discover HUSH <span class="ar">↓</span></button>
@@ -333,16 +355,21 @@
     </div>
   </section>
 
-  <section id="spin" class="pin">
-    <div class="callout L T" data-c="0"><span class="n">01</span><h2>No aluminum.</h2><p>Nothing that plugs you up. Just odor protection that keeps up with you.</p></div>
-    <div class="callout R T" data-c="1"><span class="n">02</span><h2>No baking soda.</h2><p>The ingredient behind most "natural deodorant" rashes. Left out on purpose.</p></div>
-    <div class="callout L B" data-c="2"><span class="n">03</span><h2>Made for 110°F.</h2><p>Built in Phoenix, tested where summer actually means it.</p></div>
-    <div class="callout R B" data-c="3"><span class="n">04</span><h2>No white marks.</h2><p>The men's stick goes on clear. Nothing chalky on your skin, nothing on your black tee, nothing on the inside of your shirt.</p></div>
-    <div class="pair-title"><span class="eyebrow">Two scents · quiet on purpose</span><h2>Light enough to sit under your cologne or perfume.</h2></div>
-    <div class="notes men"><span class="who">Men's</span><h3 class="foil-pearl">SANDALWOOD<br>&amp; BERGAMOT</h3>
-      <ol style="margin-top:16px"><li><b>TOP</b>Bergamot, a touch of neroli</li><li><b>HEART</b>Soft lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol></div>
-    <div class="notes women"><span class="who">Women's</span><h3 class="foil-gold">CLEAN LINEN</h3>
-      <ol style="margin-top:16px"><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol></div>
+  <section id="spin" class="story3d">
+    <div class="beat L"><div class="callout"><span class="n">01</span><h2>No aluminum.</h2><p>Nothing that plugs you up. Just odor protection that keeps up with you.</p></div></div>
+    <div class="beat R"><div class="callout"><span class="n">02</span><h2>No baking soda.</h2><p>The ingredient behind most "natural deodorant" rashes. Left out on purpose.</p></div></div>
+    <div class="beat L"><div class="callout"><span class="n">03</span><h2>Made for 110°F.</h2><p>Built in Phoenix, tested where summer actually means it.</p></div></div>
+    <div class="beat R"><div class="callout"><span class="n">04</span><h2>No white marks.</h2><p>The men's stick goes on clear. Nothing chalky on your skin, nothing on your black tee, nothing on the inside of your shirt.</p></div></div>
+    <div class="beat pairbeat">
+      <div class="pair-title"><span class="eyebrow">Two scents · quiet on purpose</span><h2>Light enough to sit under your cologne or perfume.</h2></div>
+      <div class="pair-notes">
+        <div class="notes men"><span class="who">Men's</span><h3 class="foil-pearl">SANDALWOOD<br>&amp; BERGAMOT</h3>
+          <ol><li><b>TOP</b>Bergamot, a touch of neroli</li><li><b>HEART</b>Soft lavender, iris</li><li><b>BASE</b>Sandalwood, white musk, amber</li></ol></div>
+        <div class="gap" aria-hidden="true"></div>
+        <div class="notes women"><span class="who">Women's</span><h3 class="foil-gold">CLEAN LINEN</h3>
+          <ol><li><b>TOP</b>Airy fresh laundry</li><li><b>HEART</b>Soft powdery floral</li><li><b>BASE</b>Cashmere musk</li></ol></div>
+      </div>
+    </div>
   </section>
 
   <section id="heat">
@@ -556,19 +583,21 @@ function makeStick(men, sc) {
 }
 
 // scroll-driven scene state (GSAP tweens these numbers; the render loop applies them)
-const S = {intro: 0, menX: -1.75, menY: 0, menRot: 0, menS: 1, womX: 1.75, womY: 0, womRot: 0, womS: 1, camZ: 14, camY: 1.1, tilt: 0.18, spinIdle: 1, fade: 1};
+const S = {autoSpin: 0, intro: 0, menX: -1.75, menY: 0, menRot: 0, menS: 1, womX: 1.75, womY: 0, womRot: 0, womS: 1, camZ: 14, camY: 1.1, tilt: 0.18, spinIdle: 1, fade: 1};
 let men, women; const shopEl = document.getElementById('shop');
 
+let spinAcc = 0, lastT = 0;
 function frame(t) {
   if (!men) return;
+  const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t; if (!REDUCED) spinAcc += dt * 0.55 * S.autoSpin;
   const idle = REDUCED ? 0 : Math.sin(t * 0.0004) * 0.25 * S.spinIdle;
   const zMul = NARROW() ? 1.75 : 1;
   camera.position.set(0, S.camY + 1.2, S.camZ * zMul); camera.lookAt(0, 0.25, 0);
-  men.position.set(S.menX, S.menY, 0); men.rotation.set(S.tilt * 0.3, S.menRot + idle, 0); men.scale.setScalar(S.menS);
-  women.position.set(S.womX, S.womY, 0); women.rotation.set(S.tilt * 0.3, S.womRot - idle, 0); women.scale.setScalar(S.womS);
+  men.position.set(S.menX, S.menY, 0); men.rotation.set(S.tilt * 0.3, S.menRot + idle + spinAcc, 0); men.scale.setScalar(S.menS);
+  women.position.set(S.womX, S.womY, 0); women.rotation.set(S.tilt * 0.3, S.womRot - idle - spinAcc, 0); women.scale.setScalar(S.womS);
   const sr = shopEl.getBoundingClientRect(), vh = innerHeight, cl = (v) => Math.max(0, Math.min(1, v));
   const mist = Math.max(cl((sr.top - vh * 0.15) / (vh * 0.7)), cl((vh * 0.85 - sr.bottom) / (vh * 0.7)));   // 1 = clear, 0 = misted out
-  stage.style.opacity = S.fade * S.intro * mist; stage.style.filter = mist < 0.999 ? `blur(${((1 - mist) * 8).toFixed(1)}px)` : 'none';
+  stage.style.opacity = S.fade * S.intro * mist;
   renderer.render(scene, camera);
 }
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
@@ -587,28 +616,13 @@ function snapshot(which) {        // studio shot of one stick for the shop cards
 gsap.registerPlugin(ScrollTrigger);
 let lenis = null;
 if (window.Lenis && !REDUCED) {
-  lenis = new Lenis({lerp: 0.09, smoothWheel: true, wheelMultiplier: 1.7, touchMultiplier: 1.6}); lenis.stop();
+  lenis = new Lenis({lerp: 0.1, smoothWheel: true, wheelMultiplier: 1.1}); lenis.stop();
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000)); gsap.ticker.lagSmoothing(0);
 }
 gsap.ticker.add(() => frame(performance.now()));
 
-// PACE: fast while travelling between things; when a block of words is on screen, scrolling slows so it can be read.
-// Keep scrolling hard and it pushes through; once the words are gone it's fast again.
-const READ = {spin: [[1.2, 1.8], [2.2, 2.8], [3.2, 3.8], [4.2, 4.8], [6.0, 9.6]]};
-const reading = {spin: false};
-let paceTarget = 1.6, paceNow = 1.6;
-function setPace() {
-  if (!lenis) return;
-  const slow = reading.spin, push = Math.abs(lenis.velocity || 0) > 38;
-  paceTarget = slow && !push ? 0.5 : 1.6;
-}
-if (lenis) gsap.ticker.add(() => {            // glide between speeds — never an abrupt change you can feel
-  paceNow += (paceTarget - paceNow) * 0.06;
-  lenis.options.wheelMultiplier = lenis.options.touchMultiplier = paceNow;
-  if (lenis.virtualScroll && lenis.virtualScroll.options) lenis.virtualScroll.options.wheelMultiplier = lenis.virtualScroll.options.touchMultiplier = paceNow;
-});
-function readPace(which, t) { reading[which] = t >= 0 && READ[which].some(([a, b]) => t >= a && t <= b); setPace(); }
+function setPace() {}
 
 function buildScroll() {
   const scrub = REDUCED ? true : 0.7;
@@ -620,26 +634,21 @@ function buildScroll() {
   });
   gsap.to('.hero-copy', {opacity: 0, y: -30, ease: 'none', scrollTrigger: {trigger: '#hero', start: '25% top', end: '70% top', scrub: true}});
 
-  // spin: page locks; the men's stick takes centre stage and turns a full circle (front -> side HUSH -> ingredients -> front)
-  const spin = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top top', end: '+=380%', pin: true, scrub,
-    onUpdate: (st) => readPace('spin', st.progress * spin.duration()), onLeave: () => readPace('spin', -1), onLeaveBack: () => readPace('spin', -1)}});
-  spin.to(S, {menX: 0, womX: 7, womY: 0, womRot: 0.9, camZ: 10.2, camY: 0.5, spinIdle: 0, duration: 1, ease: 'sine.inOut'}, 0)
-      .to(S, {menRot: Math.PI * 2, duration: 3.85, ease: 'none'}, 1)
-      .to(S, {menS: 1.08, duration: 1.92, ease: 'sine.inOut', yoyo: true, repeat: 1}, 1);
-  document.querySelectorAll('#spin .callout').forEach((el, i) => {
-    spin.fromTo(el, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.45, ease: 'sine.out'}, 1 + i)
-        .to(el, {opacity: 0, y: -14, duration: 0.4, ease: 'sine.in'}, 1.6 + i);
+  // story: the men's stick comes to centre and turns as the four lines scroll past, then the women's glides in.
+  // Tied to scroll position only — no pinning, so the page never locks.
+  const story = gsap.timeline({scrollTrigger: {trigger: '#spin', start: 'top bottom', end: 'bottom bottom', scrub}});
+  story.to(S, {menX: 0, womX: 7, womY: 0, womRot: 0.9, camZ: 10.2, camY: 0.5, spinIdle: 0, duration: 1, ease: 'sine.inOut'}, 0)
+       .to(S, {menRot: Math.PI * 2, duration: 4, ease: 'none'}, 0.8)
+       .to(S, {menX: -1.15, womX: 1.15, camZ: 12.5, camY: 0.8, womRot: 0, duration: 1.2, ease: 'sine.inOut'}, 4.6)
+       .to(S, {autoSpin: 1, duration: 0.6, ease: 'sine.inOut'}, 5.4)
+       .to({}, {duration: 1.6});
+  // each line fades softly in as it rises and out as it leaves
+  document.querySelectorAll('#spin .callout, #spin .pair-title, #spin .notes').forEach((el) => {
+    gsap.timeline({scrollTrigger: {trigger: el, start: 'top 95%', end: 'bottom 5%', scrub: true}})
+      .fromTo(el, {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.25, ease: 'sine.out'})
+      .to(el, {opacity: 1, duration: 0.5})
+      .to(el, {opacity: 0, y: -24, duration: 0.25, ease: 'sine.in'});
   });
-
-  // ...same locked scene continues: the women's stick glides in beside him, scent notes appear, then the words
-  // fade themselves out BEFORE the page moves on (so the mist never sits on top of any letters)
-  const P = 5.0;
-  spin.to(S, {menX: -1.15, womX: 1.15, womY: 0, camZ: 12.5, camY: 0.8, womRot: 0, menRot: Math.PI * 2 + 0.2, duration: 1.4, ease: 'sine.inOut'}, P)
-      .fromTo('.pair-title', {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.5, ease: 'sine.out'}, P + 0.6)
-      .fromTo('.notes.men', {opacity: 0, x: NARROW() ? 0 : -20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.1)
-      .fromTo('.notes.women', {opacity: 0, x: NARROW() ? 0 : 20}, {opacity: 1, x: 0, duration: 0.5, ease: 'sine.out'}, P + 1.3)
-      .to(S, {menRot: Math.PI * 2 + 0.35, womRot: -0.35, duration: 1, ease: 'sine.inOut'}, P + 1.5)
-      .to({}, {duration: 2.2});
 
   // the 3D stage fades away as the solid sections slide up over it
   gsap.to(S, {fade: 0, ease: 'none', scrollTrigger: {trigger: '#heat', start: 'top bottom', end: 'top 10%', scrub: true}});
@@ -731,7 +740,7 @@ disc.addEventListener('click', () => go('#spin')); totop.addEventListener('click
 function guides() {            // plain position checks: robust no matter how the pinned sections resize the page
   const upd = () => {
     const shop = document.getElementById('shop').getBoundingClientRect();
-    const spinBox = document.getElementById('spin').parentElement.getBoundingClientRect();   // the pin spacer = where the story starts
+    const spinBox = document.getElementById('spin').getBoundingClientRect();
     disc.classList.toggle('hide', !(shop.top <= innerHeight * 0.55 && shop.bottom > innerHeight * 0.6));
     const storyTop = document.getElementById('story').getBoundingClientRect().top;
     totop.classList.toggle('hide', !(spinBox.top <= innerHeight * 0.45 && storyTop > innerHeight * 0.6));
