@@ -549,7 +549,7 @@ const hPlane = new THREE.PlaneGeometry(1.1, 1.1).rotateX(-Math.PI / 2).translate
 // ===================== site =====================
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NARROW = () => innerWidth < 760;
-const WAITLIST_ENDPOINT = '';   // TODO: connect (Netlify function / Shopify). Until then signups are only kept in this browser.
+const WAITLIST_ENDPOINT = 'https://hush-waitlist-9c243e.netlify.app/.netlify/functions/join';   // saves to Hudson's private Netlify store
 
 // ---------- 3D stage
 const stage = document.getElementById('stage');
@@ -765,7 +765,7 @@ document.querySelectorAll('form[data-join]').forEach((f) => f.addEventListener('
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'That email doesn’t look right.'; return; }
   const btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Adding you…';
   try {
-    if (WAITLIST_ENDPOINT) { const r = await fetch(WAITLIST_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email})}); if (!r.ok) throw 0; }
+    if (WAITLIST_ENDPOINT) { const src = f.closest('dialog') ? 'popup' : 'bottom'; const r = await fetch(WAITLIST_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, src})}); if (!r.ok) throw 0; const d = await r.json(); if (d.already) { msg.textContent = 'You\u2019re already on the list. Keep it hush.'; f.reset(); btn.disabled = false; return; } }
     else { try { const k = 'hush_waitlist'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push({email, at: Date.now()}); localStorage.setItem(k, JSON.stringify(a)); } catch (_) {} }
     msg.textContent = 'You’re on the list. Keep it hush.'; f.reset();
   } catch (_) { msg.textContent = 'Something went wrong. Try again.'; }
