@@ -88,6 +88,7 @@ const PAL = {
   valWhitePlain:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', env: 0.4, scent: ['VALENCIA', 'CITRUS · BERGAMOT'], noBand: true, noH: true},
   valCapWrap:   {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
   valCapSides:  {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', capTop: '#f3f1ec', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
+  valCapSidesBlack:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', capTop: '#161617', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
   valBlack:     {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#161617', env: 0.8, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
 };
 const palOf = (men) => typeof men === 'string' ? PAL[men] : (men ? PAL.onyx : PAL.pearl);
