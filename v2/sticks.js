@@ -88,7 +88,7 @@ const PAL = {
   valWhitePlain:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', env: 0.4, scent: ['VALENCIA', 'CITRUS · BERGAMOT'], noBand: true, noH: true},
   valCapWrap:   {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
   valCapSides:  {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', capTop: '#f3f1ec', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
-  valCapSidesBlack:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', capTop: '#161617', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
+  valCapSidesBlack:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', capTop: '#0d0d0e', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
   valBlack:     {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#161617', env: 0.8, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
 };
 const palOf = (men) => typeof men === 'string' ? PAL[men] : (men ? PAL.onyx : PAL.pearl);
@@ -192,7 +192,7 @@ function makeStick(men, sc) {
   const capMat = new THREE.MeshPhysicalMaterial({color: P.cap ? lin(P.cap) : plastic,   // P.cap: wrap label on the cap
      roughness: 0.62, metalness: 0, envMapIntensity: env});
   const metal = new THREE.MeshPhysicalMaterial({color: lin(F.metal), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, side: THREE.DoubleSide});
-  const hMetal = new THREE.MeshPhysicalMaterial({color: lin(F.metal), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, alphaMap: hTex, transparent: true, depthWrite: false});
+  const hMetal = new THREE.MeshPhysicalMaterial({color: lin(F.metal), metalness: 1, roughness: 0.32, envMapIntensity: 0.65, alphaMap: hTex, transparent: true, depthWrite: false});
   g.add(new THREE.Mesh(bodyG, bodyMat), new THREE.Mesh(capG, capMat), new THREE.Mesh(topG, P.capTop ? new THREE.MeshPhysicalMaterial({color: lin(P.capTop), roughness: 0.62, metalness: 0, envMapIntensity: env}) : capMat),
         new THREE.Mesh(bottomG, matte), new THREE.Mesh(bodyTopG, matte));
   if (!P.noBand) g.add(new THREE.Mesh(bandG, metal));      // P.noBand: plain stock cap, no foil strip
