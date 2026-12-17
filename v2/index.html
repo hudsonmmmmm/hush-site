@@ -112,8 +112,8 @@
   .pc.live { border-color: rgba(201,163,90,.45); transition: transform .25s; }
   .pc.live:hover { transform: translateY(-3px); }
   .pc .badge { position: absolute; top: 12px; left: 12px; font: 600 10px Jost; letter-spacing: .22em; text-transform: uppercase; color: #15110a; background: var(--gold-2); padding: 5px 9px; }
-  .pc.soon img { filter: grayscale(1) brightness(.55) contrast(.9); }
-  .pc.soon .pt { opacity: .55; }
+  .pc.soon img { filter: saturate(.85) brightness(.78); }   /* keep each stick's real colour, just a little dimmer */
+  .pc.soon .pt { opacity: .7; }
   .pc .cs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); white-space: nowrap; font: 500 13px Jost; letter-spacing: .32em; text-transform: uppercase;
     color: var(--pearl); border: 1px solid rgba(239,233,223,.6); padding: 10px 18px; background: rgba(11,10,9,.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
@@ -271,8 +271,8 @@
     <div class="pview reveal"><span class="tag">Batch 01</span><canvas id="prodCv" aria-label="3D view of the selected HUSH stick, drag to turn"></canvas></div>
     <div class="pinfo reveal">
       <div class="eyebrow">Preorder · First batch</div>
-      <h2 style="margin-top:12px">HUSH Deodorant</h2>
-      <div class="scent">Orange &amp; Bergamot · Unisex</div>
+      <h2 style="margin-top:12px">Valencia</h2>
+      <div class="scent">Citrus · Bergamot · Unisex deodorant</div>
       <p style="color:var(--stone);margin:0">Bright citrus up front that settles into something clean and soft. One scent for everyone, in a burnt orange stick with citrus-gold foil.</p>
 
       <div class="notes">
@@ -313,18 +313,24 @@
   <div class="wrap">
     <div class="head reveal"><h2>The collection.</h2><p>Batch 01 opens first. More scents and finishes are on the way.</p></div>
     <div class="grid">
-      <a class="pc live reveal" href="#shop"><div class="ph"><img data-pal="burntCitrus" alt="HUSH Orange &amp; Bergamot, Burnt Orange"><span class="badge">Batch 01</span></div>
-        <div class="pt"><h3>Orange &amp; Bergamot</h3><span>Burnt Orange · Citrus Gold</span><b>$16 <em>Preorder</em></b></div></a>
+      <a class="pc live reveal" href="#shop"><div class="ph"><img data-pal="valCapSides" alt="HUSH Valencia"><span class="badge">Batch 01</span></div>
+        <div class="pt"><h3 class="scentName">Valencia</h3><span>Citrus · Bergamot</span><b>$16 <em>Preorder</em></b></div></a>
       <div class="pc soon reveal"><div class="ph"><img data-pal="onyx" alt="HUSH Onyx, coming soon"><span class="cs">Coming soon</span></div>
-        <div class="pt"><h3>Men's Musk</h3><span>Onyx · Silver</span><b>Coming soon</b></div></div>
-      <div class="pc soon reveal"><div class="ph"><img data-pal="pearl" alt="HUSH Pearl Gold, coming soon"><span class="cs">Coming soon</span></div>
-        <div class="pt"><h3>Clean Linen</h3><span>Pearl · Gold</span><b>Coming soon</b></div></div>
+        <div class="pt"><h3>Men's Musk</h3><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="pearl" alt="HUSH Pearl, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>Clean Linen</h3><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="charRose" alt="HUSH Charcoal Rose, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>New scent</h3><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="slate" alt="HUSH Slate, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>New scent</h3><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="sand" alt="HUSH Desert Sand, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>New scent</h3><b>Coming soon</b></div></div>
       <div class="pc soon reveal"><div class="ph"><img data-pal="sage" alt="HUSH Sage, coming soon"><span class="cs">Coming soon</span></div>
-        <div class="pt"><h3>New scent</h3><span>Sage · Champagne</span><b>Coming soon</b></div></div>
+        <div class="pt"><h3>New scent</h3><b>Coming soon</b></div></div>
       <div class="pc soon reveal"><div class="ph"><img data-pal="midnight" alt="HUSH Midnight, coming soon"><span class="cs">Coming soon</span></div>
-        <div class="pt"><h3>New scent</h3><span>Midnight · Silver</span><b>Coming soon</b></div></div>
-      <div class="pc soon reveal"><div class="ph"><img data-pal="bone" alt="HUSH Bone, coming soon"><span class="cs">Coming soon</span></div>
-        <div class="pt"><h3>New scent</h3><span>Bone · Gunmetal</span><b>Coming soon</b></div></div>
+        <div class="pt"><h3>New scent</h3><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="mocha" alt="HUSH Mocha, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>New scent</h3><b>Coming soon</b></div></div>
     </div>
   </div>
 </section>
@@ -403,7 +409,7 @@
       <details><summary>When am I charged?</summary><p>At checkout, when you place your preorder. If the batch doesn't happen, that charge is refunded.</p></details>
       <details><summary>How much is shipping?</summary><p>$5 flat per order. Bundle a second stick and it ships free in the same box. Local pickup in Phoenix is free.</p></details>
       <details><summary>What's in it?</summary><p>Caprylic/Capric Triglyceride, Shea Butter, Stearyl Alcohol, Arrowroot Powder, Hydrogenated Castor Oil, Magnesium Hydroxide, Zinc Ricinoleate, Jojoba Seed Oil, Inulin, Fragrance, Vitamin E. No aluminum and no baking soda.</p></details>
-      <details><summary>Is it a men's or women's deodorant?</summary><p>Both. Orange &amp; Bergamot is unisex, made to be worn by anyone. A men's musk and more scents are coming soon.</p></details>
+      <details><summary>Is it a men's or women's deodorant?</summary><p>Both. Valencia (citrus and bergamot) is unisex, made to be worn by anyone. A men's musk and more scents are coming soon.</p></details>
       <details><summary>Does it stop sweat?</summary><p>No, and that's on purpose. HUSH is a deodorant, not an antiperspirant: it fights odor without blocking your sweat. You can sweat; you just won't smell like it.</p></details>
     </div>
   </div>
@@ -445,7 +451,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="sticks.js?v=8"></script>
+<script src="sticks.js?v=18"></script>
 <script>
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WAITLIST_ENDPOINT = 'https://hush-waitlist-9c243e.netlify.app/.netlify/functions/join';
@@ -479,8 +485,8 @@ function studio(cv, sticks, camZ) {
 
 Promise.all(['300 100px Jost', '400 30px Jost', '500 30px Jost', '700 100px Jost', '200 100px Jost'].map((f) => document.fonts.load(f))).then(() => {
   drawH();
-  studio(document.getElementById('heroCv'), [['burntCitrus', 0]], 12.5);
-  studio(document.getElementById('prodCv'), [['burntCitrus', 0]], 11.5);
+  studio(document.getElementById('heroCv'), [['valCapSides', 0]], 12.5);
+  studio(document.getElementById('prodCv'), [['valCapSides', 0]], 11.5);
   // collection cards: one hidden renderer takes a studio photo of each colorway (keeps phones light)
   const cv = document.createElement('canvas'); cv.width = 640; cv.height = 800;
   const r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true});
