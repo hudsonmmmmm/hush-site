@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH Colorways</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&display=swap">
+<style>
+  :root { color-scheme: dark; --ink: #0b0a09; --ink-2: #121010; --line: rgba(239,233,223,.12); --pearl: #efe9df; --stone: #d6cfc3; --mute: #9a9184; --gold-2: #e3c587; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--pearl); font: 400 15px/1.5 Jost, Arial, sans-serif; padding: 28px max(16px, env(safe-area-inset-left)) 60px; }
+  h1 { font: 300 clamp(28px, 5vw, 44px) Jost; margin: 0 0 6px; }
+  p.sub { color: var(--stone); margin: 0 0 26px; }
+  h2 { font: 400 13px Jost; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-2); margin: 38px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .c { border: 1px solid var(--line); background: var(--ink-2); }
+  .c .ph { position: relative; aspect-ratio: 4/5; background: radial-gradient(70% 60% at 50% 45%, #2b241d 0%, #141110 70%); }
+  .c img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .c .n { position: absolute; top: 8px; left: 8px; min-width: 28px; height: 28px; padding: 0 6px; display: grid; place-items: center; font: 600 13px Jost; color: #15110a; background: var(--gold-2); }
+  .c .t { padding: 10px 12px 12px; }
+  .c b { display: block; font-weight: 500; font-size: 14px; }
+  .c span { font-size: 12px; color: var(--mute); }
+  .c.pick { border-color: var(--gold-2); }
+  .loading { color: var(--mute); }
+</style>
+</head>
+<body>
+<h1>HUSH colorways</h1>
+<p class="sub">Front of each stick, same locked design. Tell Claude the numbers you want as "coming soon."</p>
+<div id="out" class="loading">Rendering sticks…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="sticks.js?v=8"></script>
+<script>
+const GROUPS = [
+  ['Already chosen', [['burntCitrus', 'Burnt Orange Citrus Gold', 'Batch 01 · Orange & Bergamot', '★'], ['onyx', 'Onyx', 'black + silver · coming soon', '★'], ['pearl', 'Pearl Gold', 'pearl + gold · coming soon', '★']]],
+  ['A different vibe', [['charRose', 'Charcoal Rose', 'charcoal + rose gold', 1], ['slate', 'Slate', 'light gray + silver', 2], ['sand', 'Desert Sand', 'sand + bronze', 3],
+    ['sage', 'Sage', 'green + champagne', 4], ['midnight', 'Midnight', 'navy + silver', 5], ['bone', 'Bone', 'off-white + gunmetal', 6], ['mocha', 'Mocha', 'brown + gold', 7]]],
+  ['Dropped earlier', [['pearlSil', 'Pearl Silver', 'pearl + silver', 8], ['charSil', 'Charcoal Silver', 'charcoal + silver', 9], ['charGold', 'Charcoal Gold', 'charcoal + gold', 10],
+    ['charChamp', 'Charcoal Champagne', 'charcoal + champagne', 11], ['og', 'Onyx Gold', 'black + gold', 12]]],
+  ['Orange & clay family', [['clay', 'Desert Clay', 'terracotta + champagne', 13], ['clayBronze', 'Terracotta Bronze', 'terracotta + bronze', 14], ['sunset', 'Sunset', 'red-orange + champagne', 15],
+    ['rust', 'Rust', 'rust + rose gold', 16], ['burntChamp', 'Burnt Orange Champagne', 'orange + champagne', 17], ['sunsetBronze', 'Sunset Bronze', 'red-orange + bronze', 18],
+    ['rustBronze', 'Rust Bronze', 'rust + bronze', 19], ['terraCopper', 'Terracotta Copper', 'terracotta + copper', 20], ['canyon', 'Canyon', 'red-brown + copper', 21],
+    ['adobe', 'Adobe', 'light terracotta + bronze', 22], ['clayRose', 'Clay Rose', 'clay + rose gold', 23], ['deepBurnt', 'Deep Burnt Citrus', 'dark orange + bright gold', 24],
+    ['burntIvory', 'Burnt Orange Ivory', 'orange + ivory', 25], ['burntBlack', 'Burnt Orange Black Chrome', 'orange + black chrome', 26], ['sunsetCitrus', 'Sunset Citrus Gold', 'red-orange + bright gold', 27]]],
+];
+// the dropped palettes may no longer exist in sticks.js — add them back here for viewing
+Object.assign(PAL, {
+  pearlSil: {bg: '#d6cfc3', giant: '#f1ebe0', gRou: 40, gMetal: true,  small: '#3e3730', foil: 'silver', plastic: '#d6cfc3', env: 0.4},
+  charSil:  {bg: '#3a3b3e', giant: '#47484c', gRou: 28, gMetal: false, small: '#b9bcc1', foil: 'silver', plastic: '#3a3b3e', env: 0.7},
+  charGold: {bg: '#3a3b3e', giant: '#47484c', gRou: 28, gMetal: false, small: '#c9c2b4', foil: 'gold',   plastic: '#3a3b3e', env: 0.7},
+  charChamp:{bg: '#333230', giant: '#403e3b', gRou: 28, gMetal: false, small: '#cfc6b6', foil: 'champagne', plastic: '#333230', env: 0.7},
+  og:       {bg: '#151516', giant: '#1d1d20', gRou: 28, gMetal: false, small: '#8e9299', foil: 'gold',   plastic: '#151516', env: 0.8},
+});
+Promise.all(['300 100px Jost', '400 30px Jost', '500 30px Jost', '700 100px Jost'].map((f) => document.fonts.load(f))).then(() => {
+  drawH();
+  const cv = document.createElement('canvas');
+  const r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true});
+  r.setPixelRatio(1); r.setSize(480, 600, false); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72;
+  const sc = new THREE.Scene();
+  if (THREE.RoomEnvironment) sc.environment = new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  sc.add(new THREE.AmbientLight(0xffffff, 0.08));
+  const k = new THREE.SpotLight(lin('#ffe8d0'), 0.7, 40, 0.7, 1); k.position.set(-9, 8, 4); sc.add(k);
+  const rm = new THREE.SpotLight(lin('#ffcf9a'), 0.9, 30, 0.6, 1); rm.position.set(5, 6, -6); sc.add(rm);
+  const cam = new THREE.PerspectiveCamera(30, 0.8, 0.1, 100); cam.position.set(0, 1.4, 11.8); cam.lookAt(0, 0.1, 0);
+  const out = document.getElementById('out'); out.className = ''; out.textContent = '';
+  for (const [title, items] of GROUPS) {
+    const h = document.createElement('h2'); h.textContent = title; out.appendChild(h);
+    const g = document.createElement('div'); g.className = 'grid'; out.appendChild(g);
+    for (const [key, name, desc, num] of items) {
+      const st = makeStick(key, sc); st.rotation.set(0.05, 0.35, 0);
+      r.render(sc, cam); const url = cv.toDataURL('image/png'); sc.remove(st);
+      const d = document.createElement('div'); d.className = 'c' + (num === '★' ? ' pick' : '');
+      d.innerHTML = `<div class="ph"><img alt="${name}" src="${url}"><span class="n">${num}</span></div><div class="t"><b>${name}</b><span>${desc}</span></div>`;
+      g.appendChild(d);
+    }
+  }
+  r.dispose();
+});
+</script>
+</body>
+</html>
