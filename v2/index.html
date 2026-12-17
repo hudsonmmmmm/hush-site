@@ -184,14 +184,14 @@
   .bundle .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2); flex: none; animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .35; } }
 
-  /* side tab: a slip of paper peeking from the left edge, reopens the popup */
-  .slip { position: fixed; left: 0; top: 50%; z-index: 40; transform: translate(-100%, -50%); transition: transform .5s cubic-bezier(.2,.8,.2,1); display: flex; align-items: stretch; }
+  /* side tab: a slip of paper peeking from the RIGHT edge, reopens the popup */
+  .slip { position: fixed; right: 0; top: 50%; z-index: 40; transform: translate(100%, -50%); transition: transform .5s cubic-bezier(.2,.8,.2,1); display: flex; align-items: stretch; }
   .slip.show { transform: translate(0, -50%); }
-  .slip button.open { writing-mode: vertical-rl; transform: rotate(180deg); min-width: 44px; padding: 18px 12px; border: 0; cursor: pointer;
+  .slip button.open { writing-mode: vertical-rl; min-width: 44px; padding: 18px 12px; padding-right: max(12px, env(safe-area-inset-right)); border: 0; cursor: pointer;
     font: 600 12px Jost, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #1c160c;
-    background: linear-gradient(90deg, #efe6d3, #e2d4b6); box-shadow: 3px 0 12px rgba(0,0,0,.45); border-radius: 0 0 0 0; }
+    background: linear-gradient(90deg, #efe6d3, #e2d4b6); box-shadow: -3px 0 12px rgba(0,0,0,.45); border-radius: 0 0 0 0; }
   .slip button.open:hover { background: linear-gradient(90deg, #f6eedd, #eadcbe); }
-  .slip button.close { position: absolute; top: -12px; right: -12px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--ink-3); color: var(--stone); font: 400 14px Jost; cursor: pointer; display: grid; place-items: center; }
+  .slip button.close { position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--ink-3); color: var(--stone); font: 400 14px Jost; cursor: pointer; display: grid; place-items: center; }
   @media (prefers-reduced-motion: reduce) { .slip { transition: none; } .bundle .dot { animation: none; } }
 
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
