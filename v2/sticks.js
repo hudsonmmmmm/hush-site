@@ -58,6 +58,13 @@ const PAL = {
   midnight: {bg: '#1b2333', giant: '#243046', gRou: 28, gMetal: false, small: '#aab3c2', foil: 'silver',    plastic: '#1b2333', env: 0.8},
   bone:     {bg: '#e6e0d4', giant: '#dcd5c7', gRou: 36, gMetal: false, small: '#2f2f31', foil: 'gunmetal',  plastic: '#e6e0d4', env: 0.4},
   mocha:    {bg: '#4a3b33', giant: '#56463d', gRou: 28, gMetal: false, small: '#e2d6c8', foil: 'gold',      plastic: '#4a3b33', env: 0.7},
+  // ---- clay family (2026-12-17, orange scent) ----
+  clayGold: {bg: '#9c6650', giant: '#a8705a', gRou: 30, gMetal: false, small: '#f3e6dc', foil: 'gold',      plastic: '#9c6650', env: 0.55},
+  clayBronze:{bg: '#a35f45', giant: '#ae6a50', gRou: 30, gMetal: false, small: '#f6e9df', foil: 'bronze',    plastic: '#a35f45', env: 0.55},
+  burnt:    {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'gold',      plastic: '#b0582c', env: 0.55},
+  sunset:   {bg: '#8a3f2a', giant: '#964a34', gRou: 30, gMetal: false, small: '#f4e3d8', foil: 'champagne', plastic: '#8a3f2a', env: 0.6},
+  rust:     {bg: '#73381f', giant: '#80432a', gRou: 28, gMetal: false, small: '#efdccf', foil: 'rose',      plastic: '#73381f', env: 0.65},
+  apricot:  {bg: '#d39a72', giant: '#c98f67', gRou: 34, gMetal: false, small: '#4a2a18', foil: 'bronze',    plastic: '#d39a72', env: 0.45},
 };
 const palOf = (men) => typeof men === 'string' ? PAL[men] : (men ? PAL.onyx : PAL.pearl);
 

@@ -257,16 +257,15 @@
 
       <div class="eyebrow" style="margin-bottom:8px">Colorway</div>
       <div class="swatches" role="group" aria-label="Colorway">
-        <button class="sw" aria-pressed="true" data-pal="onyx"><i style="background:linear-gradient(135deg,#151516 55%,#c9ccd1 55%)"></i>Onyx</button>
+        <button class="sw" aria-pressed="true" data-pal="clay"><i style="background:linear-gradient(135deg,#9c6650 55%,#d8cbb0 55%)"></i>Desert Clay</button>
+        <button class="sw" aria-pressed="false" data-pal="clayGold"><i style="background:linear-gradient(135deg,#9c6650 55%,#d8b46a 55%)"></i>Clay Gold</button>
+        <button class="sw" aria-pressed="false" data-pal="clayBronze"><i style="background:linear-gradient(135deg,#a35f45 55%,#c99a66 55%)"></i>Terracotta Bronze</button>
+        <button class="sw" aria-pressed="false" data-pal="burnt"><i style="background:linear-gradient(135deg,#b0582c 55%,#d8b46a 55%)"></i>Burnt Orange</button>
+        <button class="sw" aria-pressed="false" data-pal="sunset"><i style="background:linear-gradient(135deg,#8a3f2a 55%,#d8cbb0 55%)"></i>Sunset</button>
+        <button class="sw" aria-pressed="false" data-pal="rust"><i style="background:linear-gradient(135deg,#73381f 55%,#d9a58c 55%)"></i>Rust</button>
+        <button class="sw" aria-pressed="false" data-pal="apricot"><i style="background:linear-gradient(135deg,#d39a72 55%,#c99a66 55%)"></i>Apricot</button>
+        <button class="sw" aria-pressed="false" data-pal="onyx"><i style="background:linear-gradient(135deg,#151516 55%,#c9ccd1 55%)"></i>Onyx</button>
         <button class="sw" aria-pressed="false" data-pal="pearl"><i style="background:linear-gradient(135deg,#d6cfc3 55%,#d8b46a 55%)"></i>Pearl Gold</button>
-        <button class="sw" aria-pressed="false" data-pal="charRose"><i style="background:linear-gradient(135deg,#38383a 55%,#d9a58c 55%)"></i>Charcoal Rose</button>
-        <button class="sw" aria-pressed="false" data-pal="slate"><i style="background:linear-gradient(135deg,#5d5f63 55%,#ecebe8 55%)"></i>Slate</button>
-        <button class="sw" aria-pressed="false" data-pal="sand"><i style="background:linear-gradient(135deg,#c9b79d 55%,#c99a66 55%)"></i>Desert Sand</button>
-        <button class="sw" aria-pressed="false" data-pal="sage"><i style="background:linear-gradient(135deg,#7b8876 55%,#d8cbb0 55%)"></i>Sage</button>
-        <button class="sw" aria-pressed="false" data-pal="clay"><i style="background:linear-gradient(135deg,#9c6650 55%,#d8cbb0 55%)"></i>Desert Clay</button>
-        <button class="sw" aria-pressed="false" data-pal="midnight"><i style="background:linear-gradient(135deg,#1b2333 55%,#c9ccd1 55%)"></i>Midnight</button>
-        <button class="sw" aria-pressed="false" data-pal="bone"><i style="background:linear-gradient(135deg,#e6e0d4 55%,#5f6266 55%)"></i>Bone</button>
-        <button class="sw" aria-pressed="false" data-pal="mocha"><i style="background:linear-gradient(135deg,#4a3b33 55%,#d8b46a 55%)"></i>Mocha</button>
       </div>
 
       <div class="price"><b>$16</b><span>2.6 oz (75 g) · per stick</span></div>
@@ -410,7 +409,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="sticks.js?v=4"></script>
+<script src="sticks.js?v=5"></script>
 <script>
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WAITLIST_ENDPOINT = 'https://hush-waitlist-9c243e.netlify.app/.netlify/functions/join';
@@ -445,7 +444,7 @@ function studio(cv, sticks, camZ) {
 Promise.all(['300 100px Jost', '400 30px Jost', '500 30px Jost', '700 100px Jost', '200 100px Jost'].map((f) => document.fonts.load(f))).then(() => {
   drawH();
   studio(document.getElementById('heroCv'), [[true, -1.25], [false, 1.25]], 13.5);
-  const prod = studio(document.getElementById('prodCv'), [[true, 0]], 11.5);
+  const prod = studio(document.getElementById('prodCv'), [['clay', 0]], 11.5);
   document.querySelectorAll('.sw').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.sw').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     prod.set(b.dataset.pal);
