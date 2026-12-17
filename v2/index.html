@@ -463,6 +463,8 @@ if (CLAIMED === 0) document.getElementById('goalNote').textContent = 'Opens soon
 
 // email signups (same private list as before) — product box + popup
 const store = {get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }};
+// per-visit memory: popup shows on every new visit, the slip's × only hides it for this visit
+const sess = {get(k) { try { return sessionStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (_) {} }};
 function signup(formId, msgId, src, okText) {
   document.getElementById(formId).addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -485,16 +487,16 @@ signup('popForm', 'popMsg', 'v2-popup', 'You’re in. Bundle on drop day and you
 // popup: once per visitor, after 8 seconds or half a page of scrolling
 const pop = document.getElementById('pop');
 const slip = document.getElementById('slip');
-function showSlip() { if (!store.get('hush_joined') && !store.get('hush_slip_off')) slip.classList.add('show'); }
+function showSlip() { if (!store.get('hush_joined') && !sess.get('hush_slip_off')) slip.classList.add('show'); }
 function openPop() { slip.classList.remove('show'); pop.hidden = false; pop.querySelector('input').focus({preventScroll: true}); }
-function closePop() { pop.hidden = true; store.set('hush_pop_seen', '1'); setTimeout(showSlip, 400); }
+function closePop() { pop.hidden = true; sess.set('hush_pop_seen', '1'); setTimeout(showSlip, 400); }
 document.getElementById('slipOpen').addEventListener('click', openPop);
-document.getElementById('slipX').addEventListener('click', () => { slip.classList.remove('show'); store.set('hush_slip_off', '1'); });
-if (store.get('hush_pop_seen')) setTimeout(showSlip, 1500);
+document.getElementById('slipX').addEventListener('click', () => { slip.classList.remove('show'); sess.set('hush_slip_off', '1'); });
+if (sess.get('hush_pop_seen')) setTimeout(showSlip, 1500);
 document.getElementById('popX').addEventListener('click', closePop);
 pop.addEventListener('click', (e) => { if (e.target === pop) closePop(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) closePop(); });
-if (!store.get('hush_pop_seen') && !store.get('hush_joined')) {
+if (!sess.get('hush_pop_seen') && !store.get('hush_joined')) {
   let shown = false; const show = () => { if (shown) return; shown = true; pop.hidden = false; pop.querySelector('input').focus({preventScroll: true}); removeEventListener('scroll', onScroll); };
   const onScroll = () => { if (scrollY > document.body.scrollHeight * 0.35) show(); };
   setTimeout(show, 1200);   // Hudson: popup on opening the site
