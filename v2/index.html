@@ -94,6 +94,31 @@
   .fine { font-size: 12px; color: var(--mute); margin-top: 16px; line-height: 1.55; }
   @media (max-width: 900px) { .product .wrap { grid-template-columns: 1fr; gap: 32px; } .pview { max-width: 520px; width: 100%; margin: 0 auto; } }
 
+  .cw { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--stone); margin: 4px 0 18px; }
+  .cw b { color: var(--pearl); font-weight: 500; }
+  .cw .chip { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); flex: none; }
+
+  /* collection grid */
+  .coll { padding: 100px 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pc { display: block; border: 1px solid var(--line); background: var(--ink-2); min-width: 0; }
+  .pc .ph { position: relative; aspect-ratio: 4/5; background: radial-gradient(70% 60% at 50% 45%, #2b241d 0%, #141110 70%); overflow: hidden; }
+  .pc img { width: 100%; height: 100%; object-fit: contain; }
+  .pc .pt { padding: 16px 18px 20px; display: grid; gap: 4px; }
+  .pc h3 { font-size: 19px; }
+  .pc .pt span { font-size: 13px; color: var(--mute); letter-spacing: .04em; }
+  .pc .pt b { font-weight: 500; margin-top: 6px; font-size: 15px; }
+  .pc .pt b em { font-style: normal; font: 600 11px Jost; letter-spacing: .18em; text-transform: uppercase; color: #15110a; background: linear-gradient(180deg,#e9cd8c,#b98d3f); padding: 4px 8px; margin-left: 8px; vertical-align: 2px; }
+  .pc.live { border-color: rgba(201,163,90,.45); transition: transform .25s; }
+  .pc.live:hover { transform: translateY(-3px); }
+  .pc .badge { position: absolute; top: 12px; left: 12px; font: 600 10px Jost; letter-spacing: .22em; text-transform: uppercase; color: #15110a; background: var(--gold-2); padding: 5px 9px; }
+  .pc.soon img { filter: grayscale(1) brightness(.55) contrast(.9); }
+  .pc.soon .pt { opacity: .55; }
+  .pc .cs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); white-space: nowrap; font: 500 13px Jost; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--pearl); border: 1px solid rgba(239,233,223,.6); padding: 10px 18px; background: rgba(11,10,9,.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .pc .cs { font-size: 11px; padding: 8px 12px; letter-spacing: .24em; } .pc h3 { font-size: 16px; } }
+
   /* how preorders work */
   .how { padding: 100px 0; }
   .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
@@ -208,6 +233,7 @@
     <a class="logo" href="#top" aria-label="HUSH home">HUSH</a>
     <div class="links">
       <a href="#shop">Shop</a>
+      <a href="#collection">Collection</a>
       <a href="#how">How preorders work</a>
       <a href="#founding">Founding 50</a>
       <a href="#faq">FAQ</a>
@@ -247,7 +273,7 @@
       <div class="eyebrow">Preorder · First batch</div>
       <h2 style="margin-top:12px">HUSH Deodorant</h2>
       <div class="scent">Orange &amp; Bergamot · Unisex</div>
-      <p style="color:var(--stone);margin:0">Bright citrus up front that settles into something clean and soft. One scent for everyone. Pick the look that's yours.</p>
+      <p style="color:var(--stone);margin:0">Bright citrus up front that settles into something clean and soft. One scent for everyone, in a burnt orange stick with citrus-gold foil.</p>
 
       <div class="notes">
         <div><small>Top</small><span>Orange</span></div>
@@ -255,18 +281,7 @@
         <div><small>Feel</small><span>Clean, light</span></div>
       </div>
 
-      <div class="eyebrow" style="margin-bottom:8px">Colorway</div>
-      <div class="swatches" role="group" aria-label="Colorway">
-        <button class="sw" aria-pressed="true" data-pal="burnt"><i style="background:linear-gradient(135deg,#b0582c 55%,#d8b46a 55%)"></i>Burnt Orange Gold</button>
-        <button class="sw" aria-pressed="false" data-pal="burntChamp"><i style="background:linear-gradient(135deg,#b0582c 55%,#d8cbb0 55%)"></i>Burnt Orange Champagne</button>
-        <button class="sw" aria-pressed="false" data-pal="sunsetBronze"><i style="background:linear-gradient(135deg,#8a3f2a 55%,#c99a66 55%)"></i>Sunset Bronze</button>
-        <button class="sw" aria-pressed="false" data-pal="rustBronze"><i style="background:linear-gradient(135deg,#73381f 55%,#c99a66 55%)"></i>Rust Bronze</button>
-        <button class="sw" aria-pressed="false" data-pal="burntCitrus"><i style="background:linear-gradient(135deg,#b0582c 55%,#f0cf6a 55%)"></i>Burnt Orange Citrus Gold</button>
-        <button class="sw" aria-pressed="false" data-pal="deepBurnt"><i style="background:linear-gradient(135deg,#8f3f17 55%,#f0cf6a 55%)"></i>Deep Burnt Citrus</button>
-        <button class="sw" aria-pressed="false" data-pal="burntIvory"><i style="background:linear-gradient(135deg,#b0582c 55%,#efe8dc 55%)"></i>Burnt Orange Ivory</button>
-        <button class="sw" aria-pressed="false" data-pal="burntBlack"><i style="background:linear-gradient(135deg,#b0582c 55%,#111214 55%)"></i>Burnt Orange Black Chrome</button>
-        <button class="sw" aria-pressed="false" data-pal="sunsetCitrus"><i style="background:linear-gradient(135deg,#8a3f2a 55%,#f0cf6a 55%)"></i>Sunset Citrus Gold</button>
-      </div>
+      <div class="cw"><span class="chip" style="background:linear-gradient(135deg,#b0582c 55%,#f0cf6a 55%)"></span><span><b>Burnt Orange</b> · Citrus Gold foil</span></div>
 
       <div class="price"><b>$16</b><span>2.6 oz (75 g) · per stick</span></div>
 
@@ -289,6 +304,27 @@
         <li>Ships about 3 weeks after the drop closes, with tracking.</li>
       </ul>
       <p class="fine"><b>Preorder terms.</b> You're charged when you place your preorder. Your order reserves a stick from our first production run, which we place once the batch goal is reached. If we don't reach the goal, you get a full refund to your original payment method. You can cancel for a full refund any time before production starts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="coll" id="collection">
+  <div class="wrap">
+    <div class="head reveal"><h2>The collection.</h2><p>Batch 01 opens first. More scents and finishes are on the way.</p></div>
+    <div class="grid">
+      <a class="pc live reveal" href="#shop"><div class="ph"><img data-pal="burntCitrus" alt="HUSH Orange &amp; Bergamot, Burnt Orange"><span class="badge">Batch 01</span></div>
+        <div class="pt"><h3>Orange &amp; Bergamot</h3><span>Burnt Orange · Citrus Gold</span><b>$16 <em>Preorder</em></b></div></a>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="onyx" alt="HUSH Onyx, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>Men's Musk</h3><span>Onyx · Silver</span><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="pearl" alt="HUSH Pearl Gold, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>Clean Linen</h3><span>Pearl · Gold</span><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="sage" alt="HUSH Sage, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>New scent</h3><span>Sage · Champagne</span><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="midnight" alt="HUSH Midnight, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>New scent</h3><span>Midnight · Silver</span><b>Coming soon</b></div></div>
+      <div class="pc soon reveal"><div class="ph"><img data-pal="bone" alt="HUSH Bone, coming soon"><span class="cs">Coming soon</span></div>
+        <div class="pt"><h3>New scent</h3><span>Bone · Gunmetal</span><b>Coming soon</b></div></div>
     </div>
   </div>
 </section>
@@ -367,7 +403,7 @@
       <details><summary>When am I charged?</summary><p>At checkout, when you place your preorder. If the batch doesn't happen, that charge is refunded.</p></details>
       <details><summary>How much is shipping?</summary><p>$5 flat per order. Bundle a second stick and it ships free in the same box. Local pickup in Phoenix is free.</p></details>
       <details><summary>What's in it?</summary><p>Caprylic/Capric Triglyceride, Shea Butter, Stearyl Alcohol, Arrowroot Powder, Hydrogenated Castor Oil, Magnesium Hydroxide, Zinc Ricinoleate, Jojoba Seed Oil, Inulin, Fragrance, Vitamin E. No aluminum and no baking soda.</p></details>
-      <details><summary>Is it a men's or women's deodorant?</summary><p>Both. Orange &amp; Bergamot is unisex. Onyx and Pearl are the same stick in two looks, so pick the one you like.</p></details>
+      <details><summary>Is it a men's or women's deodorant?</summary><p>Both. Orange &amp; Bergamot is unisex, made to be worn by anyone. A men's musk and more scents are coming soon.</p></details>
       <details><summary>Does it stop sweat?</summary><p>No, and that's on purpose. HUSH is a deodorant, not an antiperspirant: it fights odor without blocking your sweat. You can sweat; you just won't smell like it.</p></details>
     </div>
   </div>
@@ -409,7 +445,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="sticks.js?v=7"></script>
+<script src="sticks.js?v=8"></script>
 <script>
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WAITLIST_ENDPOINT = 'https://hush-waitlist-9c243e.netlify.app/.netlify/functions/join';
@@ -443,12 +479,23 @@ function studio(cv, sticks, camZ) {
 
 Promise.all(['300 100px Jost', '400 30px Jost', '500 30px Jost', '700 100px Jost', '200 100px Jost'].map((f) => document.fonts.load(f))).then(() => {
   drawH();
-  studio(document.getElementById('heroCv'), [[true, -1.25], [false, 1.25]], 13.5);
-  const prod = studio(document.getElementById('prodCv'), [['burnt', 0]], 11.5);
-  document.querySelectorAll('.sw').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.sw').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    prod.set(b.dataset.pal);
-  }));
+  studio(document.getElementById('heroCv'), [['burntCitrus', 0]], 12.5);
+  studio(document.getElementById('prodCv'), [['burntCitrus', 0]], 11.5);
+  // collection cards: one hidden renderer takes a studio photo of each colorway (keeps phones light)
+  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 800;
+  const r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true});
+  r.setPixelRatio(1); r.setSize(640, 800, false); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72;
+  const sc = new THREE.Scene();
+  if (THREE.RoomEnvironment) sc.environment = new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  sc.add(new THREE.AmbientLight(0xffffff, 0.08));
+  const k = new THREE.SpotLight(lin('#ffe8d0'), 0.7, 40, 0.7, 1); k.position.set(-9, 8, 4); sc.add(k);
+  const rm = new THREE.SpotLight(lin('#ffcf9a'), 0.9, 30, 0.6, 1); rm.position.set(5, 6, -6); sc.add(rm);
+  const cam = new THREE.PerspectiveCamera(30, 0.8, 0.1, 100); cam.position.set(0, 1.4, 11.8); cam.lookAt(0, 0.1, 0);
+  document.querySelectorAll('.pc img[data-pal]').forEach((img) => {
+    const st = makeStick(img.dataset.pal, sc); st.rotation.set(0.05, 0.35, 0);
+    r.render(sc, cam); img.src = cv.toDataURL('image/png'); sc.remove(st);
+  });
+  r.dispose();
 });
 
 // goal bar
