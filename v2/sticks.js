@@ -86,6 +86,7 @@ const PAL = {
   // ---- stock WHITE tube + cap (small runs), same burnt-orange full-wrap label ----
   valWhite:     {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', env: 0.4, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
   valWhitePlain:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', env: 0.4, scent: ['VALENCIA', 'CITRUS · BERGAMOT'], noBand: true, noH: true},
+  valCapWrap:   {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', cap: '#b0582c', env: 0.45, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
   valBlack:     {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#161617', env: 0.8, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
 };
 const palOf = (men) => typeof men === 'string' ? PAL[men] : (men ? PAL.onyx : PAL.pearl);
@@ -186,7 +187,8 @@ function makeStick(men, sc) {
   const bodyMat = new THREE.MeshPhysicalMaterial({roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: env});
   const t = LABELS[men] || (LABELS[men] = labelMaps(men, 'cLeft2'));   // build each label once, share it
   bodyMat.map = t.map; bodyMat.roughnessMap = t.rough; bodyMat.metalnessMap = t.metal; bodyMat.clearcoatMap = t.coat;
-  const capMat = new THREE.MeshPhysicalMaterial({color: plastic, roughness: 0.62, metalness: 0, envMapIntensity: env});
+  const capMat = new THREE.MeshPhysicalMaterial({color: P.cap ? lin(P.cap) : plastic,   // P.cap: wrap label on the cap
+     roughness: 0.62, metalness: 0, envMapIntensity: env});
   const metal = new THREE.MeshPhysicalMaterial({color: lin(F.metal), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, side: THREE.DoubleSide});
   const hMetal = new THREE.MeshPhysicalMaterial({color: lin(F.metal), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, alphaMap: hTex, transparent: true, depthWrite: false});
   g.add(new THREE.Mesh(bodyG, bodyMat), new THREE.Mesh(capG, capMat), new THREE.Mesh(topG, capMat),
