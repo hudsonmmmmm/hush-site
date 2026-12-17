@@ -78,11 +78,15 @@ const PAL = {
   canyon:   {bg: '#7f4530', giant: '#8b503a', gRou: 28, gMetal: false, small: '#f1e0d4', foil: 'copper',    plastic: '#7f4530', env: 0.65},
   clayRose: {bg: '#9c6650', giant: '#a8705a', gRou: 30, gMetal: false, small: '#f3e6dc', foil: 'rose',      plastic: '#9c6650', env: 0.55},
   // ---- round 3 (2026-12-17): make the thin front HUSH pop on orange without changing the font ----
-  burntCitrus:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus',     plastic: '#b0582c', env: 0.55},
+  burntCitrus:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus',     plastic: '#b0582c', env: 0.55, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
   deepBurnt: {bg: '#8f3f17', giant: '#9a4920', gRou: 28, gMetal: false, small: '#f8e6d6', foil: 'citrus',      plastic: '#8f3f17', env: 0.6},
   burntIvory:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'ivory',       plastic: '#b0582c', env: 0.55},
   burntBlack:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#2a160c', foil: 'blackchrome', plastic: '#b0582c', env: 0.55},
   sunsetCitrus:{bg: '#8a3f2a', giant: '#964a34', gRou: 30, gMetal: false, small: '#f4e3d8', foil: 'citrus',    plastic: '#8a3f2a', env: 0.6},
+  // ---- stock WHITE tube + cap (small runs), same burnt-orange full-wrap label ----
+  valWhite:     {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', env: 0.4, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
+  valWhitePlain:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#f3f1ec', env: 0.4, scent: ['VALENCIA', 'CITRUS · BERGAMOT'], noBand: true, noH: true},
+  valBlack:     {bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus', plastic: '#161617', env: 0.8, scent: ['VALENCIA', 'CITRUS · BERGAMOT']},
 };
 const palOf = (men) => typeof men === 'string' ? PAL[men] : (men ? PAL.onyx : PAL.pearl);
 
@@ -119,19 +123,23 @@ function labelMaps(men, design) {
     const lg = ctx.createLinearGradient(cx - lw / 2, 0, cx + lw / 2, 0);
     lg.addColorStop(0, kind === 'rou' ? 'rgba(205,205,205,1)' : `rgba(${lc},0)`); lg.addColorStop(.5, `rgba(${lc},1)`); lg.addColorStop(1, kind === 'rou' ? 'rgba(205,205,205,1)' : `rgba(${lc},0)`);
     ctx.fillStyle = lg; ctx.fillRect(cx - lw / 2, CH * 0.52, lw, 4);
+    if (P.scent) { ctx.font = '500 38px Jost'; ctx.letterSpacing = '11px'; ctx.fillStyle = paint(CH * 0.62, CH * 0.66); ctx.fillText(P.scent[0], cx + 5, CH * 0.642); }   // 2026-12-17 Hudson: scent name in FOIL so it pops
     if (design === 'three') { ctx.font = '300 52px Jost'; ctx.letterSpacing = '10px'; ctx.fillStyle = paint(CH * 0.3, CH * 0.35); ctx.fillText('— H —', cx + 5, CH * 0.33); }
   });
   c.fillStyle = small; c.textAlign = 'center'; c.textBaseline = 'middle';           // small matte ink
   c.font = '500 30px Jost'; c.letterSpacing = '9px'; c.fillText('DEODORANT', cx + 4, CH * 0.59);
-  c.font = '400 25px Jost'; c.letterSpacing = '6px'; c.fillText('ORANGE', cx + 3, CH * 0.635); c.fillText('& BERGAMOT', cx + 3, CH * 0.665);   // 2026-12-16: unisex launch scent
+  if (P.scent) {                                                     // 2026-12-17: scent NAME + notes (Valencia); coming-soon sticks show none
+    c.font = '400 19px Jost'; c.letterSpacing = '4px'; c.fillText(P.scent[1], cx + 2, CH * 0.681);
+  }
+  c.font = '400 25px Jost'; c.letterSpacing = '6px';
   c.fillText('NET WT 2.6 OZ (75 g)', cx + 3, CH * 0.88);
 
   // ---- back panel (the seam side, u=0/1): drawn at x=0 and x=CW so it wraps across the seam
   const back = men ? {
-    name: "ORANGE & BERGAMOT",
+    name: P.scent ? P.scent[0] : "",
     ing: 'Caprylic/Capric Triglyceride, Butyrospermum Parkii (Shea) Butter, Stearyl Alcohol, Maranta Arundinacea (Arrowroot) Root Powder, Hydrogenated Castor Oil, Magnesium Hydroxide, Zinc Ricinoleate, Simmondsia Chinensis (Jojoba) Seed Oil, Inulin, Fragrance (Parfum), Tocopherol.',
   } : {
-    name: "ORANGE & BERGAMOT",
+    name: P.scent ? P.scent[0] : "",
     ing: 'Caprylic/Capric Triglyceride, Butyrospermum Parkii (Shea) Butter, Stearyl Alcohol, Maranta Arundinacea (Arrowroot) Root Powder, Hydrogenated Castor Oil, Magnesium Hydroxide, Zinc Ricinoleate, Simmondsia Chinensis (Jojoba) Seed Oil, Inulin, Fragrance (Parfum), Tocopherol.',
   };
   const wrapText = (txt, maxW, x, y, lh) => { const words = txt.split(' '); let line = '';
@@ -141,7 +149,7 @@ function labelMaps(men, design) {
     c.save(); c.translate(ox, 0); c.fillStyle = small; c.strokeStyle = small; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     let y = CH * 0.12;
     c.font = '300 34px Jost'; c.letterSpacing = '12px'; c.fillText('— H —', 6, y); y += 58;
-    c.font = '500 22px Jost'; c.letterSpacing = '7px'; for (const ln of back.name.split(' & ').map((t, i) => (i ? '& ' : '') + t)) { c.fillText(ln, 3, y); y += 30; } y += 4;
+    c.font = '500 22px Jost'; c.letterSpacing = '7px'; for (const ln of (back.name ? back.name.split(' & ') : []).map((t, i) => (i ? '& ' : '') + t)) { c.fillText(ln, 3, y); y += 30; } y += 4;
     c.globalAlpha = 0.5; c.fillRect(-300, y, 600, 1.5); c.globalAlpha = 1; y += 46;
     c.font = '500 20px Jost'; c.letterSpacing = '6px'; c.fillText('INGREDIENTS', 3, y); y += 34;
     c.font = '400 21px Jost'; c.letterSpacing = '0.5px'; y = wrapText(back.ing, 600, 0, y, 29) + 14;
@@ -173,7 +181,7 @@ const LABELS = {};
 function makeStick(men, sc) {
   const P = palOf(men), F = FOILS[P.foil];
   const g = new THREE.Group();
-  const plastic = lin(P.plastic), env = P.env;
+  const plastic = lin(P.plastic), env = P.env;   // P.plastic = tube + cap colour (stock white on small runs)
   const matte = new THREE.MeshPhysicalMaterial({color: plastic, roughness: 0.78, metalness: 0, envMapIntensity: env, side: THREE.DoubleSide});
   const bodyMat = new THREE.MeshPhysicalMaterial({roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: env});
   const t = LABELS[men] || (LABELS[men] = labelMaps(men, 'cLeft2'));   // build each label once, share it
@@ -181,8 +189,10 @@ function makeStick(men, sc) {
   const capMat = new THREE.MeshPhysicalMaterial({color: plastic, roughness: 0.62, metalness: 0, envMapIntensity: env});
   const metal = new THREE.MeshPhysicalMaterial({color: lin(F.metal), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, side: THREE.DoubleSide});
   const hMetal = new THREE.MeshPhysicalMaterial({color: lin(F.metal), metalness: 1, roughness: 0.18, envMapIntensity: 1.1, alphaMap: hTex, transparent: true, depthWrite: false});
-  g.add(new THREE.Mesh(bodyG, bodyMat), new THREE.Mesh(capG, capMat), new THREE.Mesh(topG, capMat), new THREE.Mesh(bandG, metal),
-        new THREE.Mesh(hPlane, hMetal), new THREE.Mesh(bottomG, matte), new THREE.Mesh(bodyTopG, matte));
+  g.add(new THREE.Mesh(bodyG, bodyMat), new THREE.Mesh(capG, capMat), new THREE.Mesh(topG, capMat),
+        new THREE.Mesh(bottomG, matte), new THREE.Mesh(bodyTopG, matte));
+  if (!P.noBand) g.add(new THREE.Mesh(bandG, metal));      // P.noBand: plain stock cap, no foil strip
+  if (!P.noH) g.add(new THREE.Mesh(hPlane, hMetal));       // P.noH: no 1" cap sticker
   const pivot = new THREE.Group(); g.position.y = -2.5; pivot.add(g); (sc || scene).add(pivot);   // pivot at the stick's middle
   return pivot;
 }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valencia Tube Options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap">
+<style>
+  :root { color-scheme: dark; --ink: #0b0a09; --ink-2: #121010; --line: rgba(239,233,223,.12); --pearl: #efe9df; --stone: #d6cfc3; --mute: #9a9184; --gold-2: #e3c587; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--pearl); font: 400 15px/1.5 Jost, Arial, sans-serif; padding: 28px max(16px, env(safe-area-inset-left)) 60px; }
+  h1 { font: 300 clamp(28px, 5vw, 42px) Jost; margin: 0 0 6px; }
+  p.sub { color: var(--stone); margin: 0 0 24px; max-width: 46em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .c { border: 1px solid var(--line); background: var(--ink-2); min-width: 0; }
+  .c canvas { display: block; width: 100%; aspect-ratio: 4/5; background: radial-gradient(70% 60% at 50% 45%, #2b241d 0%, #141110 70%); cursor: grab; touch-action: pan-y; }
+  .c .t { padding: 12px 14px 16px; }
+  .c b { display: block; font-weight: 500; font-size: 16px; }
+  .c .tag { display: inline-block; margin: 6px 0 4px; font: 600 10px Jost; letter-spacing: .2em; text-transform: uppercase; padding: 3px 8px; color: #15110a; background: var(--gold-2); }
+  .c .tag.no { background: #5a514a; color: var(--pearl); }
+  .c span { display: block; font-size: 13px; color: var(--stone); }
+  .hint { color: var(--mute); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<h1>Valencia: tube options</h1>
+<p class="sub">Same burnt-orange label wrapped all the way around. What changes is the tube and cap: small runs come in the lab's stock tube (white), colored tubes and caps need very large orders.</p>
+<p class="hint">Drag any stick to turn it</p>
+<div class="grid">
+  <div class="c"><canvas data-pal="valWhite"></canvas><div class="t"><b>A · White tube + cap, foil band + H sticker</b><span class="tag">Possible on a small run</span><span>Orange wrap label covers the body. Gold band and the H on top are add-on foil stickers.</span></div></div>
+  <div class="c"><canvas data-pal="valWhitePlain"></canvas><div class="t"><b>B · White tube + cap, nothing on the cap</b><span class="tag">Cheapest / simplest</span><span>Just the stock white tube with our orange label.</span></div></div>
+  <div class="c"><canvas data-pal="valBlack"></canvas><div class="t"><b>C · Black tube + cap</b><span class="tag no">Ask Jenn: stock black?</span><span>Only if Formul8 has a stock black tube. Orange label on black looks bold.</span></div></div>
+  <div class="c"><canvas data-pal="burntCitrus"></canvas><div class="t"><b>D · Orange tube + cap (the design)</b><span class="tag no">Needs ~10,000 tubes</span><span>The full look. Custom-colored tubes come later at big volume.</span></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="sticks.js?v=13"></script>
+<script>
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function studio(cv, pal) {
+  const r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72;
+  const sc = new THREE.Scene();
+  if (THREE.RoomEnvironment) sc.environment = new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  sc.add(new THREE.AmbientLight(0xffffff, 0.08));
+  const k = new THREE.SpotLight(lin('#ffe8d0'), 0.7, 40, 0.7, 1); k.position.set(-9, 8, 4); sc.add(k);
+  const rm = new THREE.SpotLight(lin('#ffcf9a'), 0.9, 30, 0.6, 1); rm.position.set(5, 6, -6); sc.add(rm);
+  const cam = new THREE.PerspectiveCamera(30, 0.8, 0.1, 100); cam.position.set(0, 2.2, 12); cam.lookAt(0, 0.2, 0);
+  const st = makeStick(pal, sc);
+  let rot = 0.35, vel = 0, drag = false, lx = 0, idleAt = 0, vis = true;
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w && h) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
+  size(); addEventListener('resize', size);
+  cv.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - lx) * 0.012; lx = e.clientX; rot += vel; idleAt = performance.now(); });
+  const up = () => { drag = false; idleAt = performance.now(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(cv);
+  (function loop(t) { requestAnimationFrame(loop); if (!vis) return;
+    if (!drag) { vel *= 0.94; rot += vel; if (!REDUCED && t - idleAt > 2000) rot += 0.004; }
+    st.rotation.set(0.12, rot, 0); r.render(sc, cam); })(0);
+}
+Promise.all(['300 100px Jost', '400 30px Jost', '500 30px Jost', '700 100px Jost'].map((f) => document.fonts.load(f))).then(() => {
+  drawH(); document.querySelectorAll('canvas[data-pal]').forEach((cv) => studio(cv, cv.dataset.pal));
+});
+</script>
+</body>
+</html>
