@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HUSH — Deodorant made for the heat</title>
+<meta name="description" content="HUSH. Aluminum-free, baking-soda-free deodorant made in small batches for Phoenix heat. First batch preorders opening soon.">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #0b0a09; --ink-2: #121010; --ink-3: #1a1715; --line: rgba(239,233,223,.12);
+    --pearl: #efe9df; --stone: #d6cfc3; --mute: #9a9184; --gold: #c9a35a; --gold-2: #e3c587;
+    --gold-foil: linear-gradient(180deg,#f3dc9c 0%,#a57b2e 46%,#ecd08a 60%,#7a5520 100%);
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--pearl); font: 400 16px/1.6 Jost, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img, canvas { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .foil { background-image: var(--gold-foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { font: 500 12px Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--mute); }
+  h1, h2, h3 { font-weight: 400; margin: 0; text-wrap: balance; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; cursor: pointer;
+    font: 600 13px Jost, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #15110a; background: linear-gradient(180deg,#e9cd8c,#b98d3f); transition: filter .2s, transform .2s; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: transparent; color: var(--pearl); border: 1px solid var(--line); }
+  .btn[disabled] { cursor: default; filter: grayscale(.2) brightness(.85); }
+  section { position: relative; }
+
+  /* announcement + nav */
+  .announce { background: #000; color: var(--stone); text-align: center; font: 500 11px Jost, sans-serif; letter-spacing: .28em; text-transform: uppercase; padding: 10px 16px; }
+  .announce b { color: var(--gold-2); font-weight: 600; }
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(11,10,9,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+  .logo { font: 300 20px Jost, sans-serif; letter-spacing: .55em; padding-left: .55em; }
+  .links { display: flex; gap: 28px; font-size: 14px; color: var(--stone); }
+  .links a:hover { color: var(--pearl); }
+  nav .btn { min-height: 40px; padding: 0 18px; font-size: 11px; }
+  @media (max-width: 760px) { .links { display: none; } }
+
+  /* hero */
+  .hero { padding: 72px 0 40px; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.03; letter-spacing: -.01em; }
+  .hero h1 em { font-style: normal; }
+  .hero p.sub { font-size: 18px; color: var(--stone); max-width: 30em; margin: 22px 0 32px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; max-width: 520px; }
+  .proof div { border-top: 1px solid var(--gold); padding-top: 12px; }
+  .proof b { display: block; font: 300 30px Jost, sans-serif; color: var(--pearl); }
+  .proof span { font-size: 13px; color: var(--mute); }
+  .hero-stage { position: relative; aspect-ratio: 1 / 1.05; width: 100%; background: radial-gradient(60% 55% at 50% 48%, #2a221a 0%, #120f0c 60%, transparent 75%); }
+  .hero-stage canvas { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  .hero-stage .hint { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: .25em; color: var(--mute); text-transform: uppercase; pointer-events: none; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .hero-stage { max-width: 520px; margin: 0 auto; order: -1; aspect-ratio: 1/0.9; } .hero { padding-top: 24px; } }
+
+  /* product */
+  .product { padding: 90px 0; background: var(--ink-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .product .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .pview { position: relative; background: radial-gradient(70% 60% at 50% 45%, #2b241d 0%, #141110 70%); aspect-ratio: 4/5; border: 1px solid var(--line); }
+  .pview canvas { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  .pview .tag { position: absolute; top: 16px; left: 16px; font: 600 11px Jost; letter-spacing: .22em; text-transform: uppercase; color: #15110a; background: var(--gold-2); padding: 6px 10px; }
+  .pinfo h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; }
+  .pinfo .scent { color: var(--gold-2); letter-spacing: .2em; text-transform: uppercase; font-size: 13px; margin: 10px 0 18px; }
+  .price { display: flex; align-items: baseline; gap: 14px; margin: 18px 0 6px; }
+  .price b { font: 400 34px Jost; }
+  .price span { color: var(--mute); font-size: 14px; }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); margin: 22px 0; }
+  .notes div { padding: 14px; border-right: 1px solid var(--line); }
+  .notes div:last-child { border-right: 0; }
+  .notes small { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+  .notes span { font-size: 15px; }
+  .swatches { display: flex; gap: 10px; margin: 8px 0 22px; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 10px; border: 1px solid var(--line); background: transparent; color: var(--pearl); font: 500 13px Jost; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .sw i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); }
+  .sw[aria-pressed="true"] { border-color: var(--gold); }
+  .goal { margin: 24px 0 18px; }
+  .goal .row { display: flex; justify-content: space-between; font-size: 13px; color: var(--stone); margin-bottom: 8px; }
+  .goal .row b { color: var(--pearl); font-weight: 500; }
+  .bar { height: 8px; background: #2a2622; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#b98d3f,#ecd08a); transition: width 1.2s ease; }
+  .notify { display: flex; gap: 8px; flex-wrap: wrap; }
+  .notify input { flex: 1 1 220px; min-height: 52px; padding: 0 16px; background: #0d0c0b; border: 1px solid var(--line); color: var(--pearl); font: 400 15px Jost; }
+  .notify input:focus { outline: 1px solid var(--gold); }
+  .msg { min-height: 22px; font-size: 14px; color: var(--gold-2); margin-top: 8px; }
+  .ship { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; font-size: 14px; color: var(--stone); }
+  .ship li::before { content: "—"; color: var(--gold); margin-right: 10px; }
+  .fine { font-size: 12px; color: var(--mute); margin-top: 16px; line-height: 1.55; }
+  @media (max-width: 900px) { .product .wrap { grid-template-columns: 1fr; gap: 32px; } .pview { max-width: 520px; width: 100%; margin: 0 auto; } }
+
+  /* how preorders work */
+  .how { padding: 100px 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+  .head h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; max-width: 14em; }
+  .head p { color: var(--stone); max-width: 28em; margin: 0; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); counter-reset: s; }
+  .step { padding: 28px 24px 8px 0; border-right: 1px solid var(--line); margin-right: 24px; }
+  .step:last-child { border-right: 0; margin-right: 0; }
+  .step .n { font: 300 44px Jost; color: var(--gold); line-height: 1; }
+  .step h3 { font-size: 20px; margin: 16px 0 8px; }
+  .step p { color: var(--stone); font-size: 15px; margin: 0; }
+  .step .when { display: inline-block; margin-top: 14px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-2); }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } .step:nth-child(2) { border-right: 0; margin-right: 0; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .step { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 24px; } }
+  .promise { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .promise div { border: 1px solid var(--line); padding: 22px; background: var(--ink-2); }
+  .promise b { display: block; font-weight: 500; margin-bottom: 6px; }
+  .promise span { color: var(--stone); font-size: 14px; }
+  @media (max-width: 760px) { .promise { grid-template-columns: 1fr; } }
+
+  /* founding 50 */
+  .founding { padding: 90px 0; background: var(--ink-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .founding .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .founding h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; }
+  .founding p { color: var(--stone); }
+  .perks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .perks li { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .perks li b { font: 300 22px Jost; color: var(--gold); min-width: 34px; }
+  .card01 { font: 300 13px Jost; letter-spacing: .3em; color: var(--mute); margin-top: 22px; }
+  @media (max-width: 900px) { .founding .wrap { grid-template-columns: 1fr; } }
+
+  /* why */
+  .why { padding: 100px 0; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .why-grid div { padding: 28px 24px; border: 1px solid var(--line); }
+  .why-grid h3 { font-size: 22px; margin: 18px 0 8px; }
+  .why-grid p { color: var(--stone); margin: 0; font-size: 15px; }
+  .why-grid svg { width: 34px; height: 34px; stroke: var(--gold); fill: none; stroke-width: 1.4; }
+  @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
+
+  /* story */
+  .story { padding: 40px 0 100px; }
+  .story .box { border: 1px solid var(--line); padding: clamp(28px, 5vw, 60px); display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center;
+    background: radial-gradient(80% 120% at 0% 0%, #241d16 0%, #110f0d 60%); }
+  .story h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; }
+  .story p { color: var(--stone); margin: 0 0 14px; }
+  .story .sig { font: 300 15px Jost; letter-spacing: .3em; color: var(--gold-2); margin-top: 18px; }
+  @media (max-width: 860px) { .story .box { grid-template-columns: 1fr; } }
+
+  /* faq */
+  .faq { padding: 90px 0; background: var(--ink-2); border-top: 1px solid var(--line); }
+  .faq .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; }
+  .faq h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 20px 36px 20px 0; position: relative; font-size: 17px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font: 300 26px Jost; color: var(--gold); transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--stone); margin: 0 0 20px; max-width: 40em; }
+  @media (max-width: 860px) { .faq .wrap { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* footer */
+  footer { padding: 70px 0 30px; border-top: 1px solid var(--line); }
+  .fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  .fgrid h4 { font-weight: 500; margin: 0 0 14px; font-size: 15px; }
+  .fgrid a, .fgrid p { display: block; color: var(--stone); font-size: 14px; margin: 0 0 8px; }
+  .fgrid a:hover { color: var(--pearl); }
+  .giant { font: 200 clamp(90px, 26vw, 340px) Jost, sans-serif; letter-spacing: .12em; line-height: .8; text-align: center; margin: 60px 0 24px; user-select: none;
+    background: linear-gradient(180deg, #2b2724 0%, #151311 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 20px; }
+  @media (max-width: 760px) { .fgrid { grid-template-columns: 1fr; } }
+
+  /* email popup */
+  .pop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .pop[hidden] { display: none !important; }
+  .pop .box { position: relative; width: min(460px, 100%); background: radial-gradient(90% 90% at 0% 0%, #2a2118 0%, #0f0d0b 65%); border: 1px solid rgba(201,163,90,.35); padding: 40px 30px 30px; text-align: center; }
+  .pop .x { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; background: none; border: 0; color: var(--stone); font: 300 26px Jost; cursor: pointer; }
+  .pop h3 { font: 300 clamp(28px, 6vw, 38px)/1.1 Jost; margin: 12px 0 10px; }
+  .pop p { color: var(--stone); margin: 0 0 22px; font-size: 15px; }
+  .pop .notify { justify-content: center; }
+  .pop small { display: block; color: var(--mute); font-size: 11px; margin-top: 12px; }
+
+  /* bundle reminder above the order box */
+  .bundle { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 14px; font-size: 14px; color: var(--pearl);
+    background: rgba(201,163,90,.1); border: 1px solid rgba(201,163,90,.35); }
+  .bundle b { color: var(--gold-2); font-weight: 500; }
+  .bundle .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2); flex: none; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* side tab: a slip of paper peeking from the left edge, reopens the popup */
+  .slip { position: fixed; left: 0; top: 50%; z-index: 40; transform: translate(-100%, -50%); transition: transform .5s cubic-bezier(.2,.8,.2,1); display: flex; align-items: stretch; }
+  .slip.show { transform: translate(0, -50%); }
+  .slip button.open { writing-mode: vertical-rl; transform: rotate(180deg); min-width: 44px; padding: 18px 12px; border: 0; cursor: pointer;
+    font: 600 12px Jost, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #1c160c;
+    background: linear-gradient(90deg, #efe6d3, #e2d4b6); box-shadow: 3px 0 12px rgba(0,0,0,.45); border-radius: 0 0 0 0; }
+  .slip button.open:hover { background: linear-gradient(90deg, #f6eedd, #eadcbe); }
+  .slip button.close { position: absolute; top: -12px; right: -12px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--ink-3); color: var(--stone); font: 400 14px Jost; cursor: pointer; display: grid; place-items: center; }
+  @media (prefers-reduced-motion: reduce) { .slip { transition: none; } .bundle .dot { animation: none; } }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .bar i { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="announce"><b>First batch</b> · preorders opening soon · only 50 sticks</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="HUSH home">HUSH</a>
+    <div class="links">
+      <a href="#shop">Shop</a>
+      <a href="#how">How preorders work</a>
+      <a href="#founding">Founding 50</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn" href="#shop">Get notified</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Small-batch deodorant · Phoenix, AZ</div>
+      <h1 style="margin-top:18px">Sweat if you want.<br><em class="foil">Nobody has to know.</em></h1>
+      <p class="sub">Aluminum-free, baking-soda-free deodorant built for 110°F days. A light scent that stays close and never fights your cologne or perfume.</p>
+      <div class="ctas">
+        <a class="btn" href="#shop">Join the first drop</a>
+        <a class="btn ghost" href="#how">How preorders work</a>
+      </div>
+      <div class="proof">
+        <div><b>0</b><span>aluminum</span></div>
+        <div><b>0</b><span>baking soda</span></div>
+        <div><b>110°</b><span>made for the heat</span></div>
+      </div>
+    </div>
+    <div class="hero-stage"><canvas id="heroCv" aria-label="3D view of the HUSH sticks, drag to turn"></canvas><div class="hint">Drag to turn</div></div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product" id="shop">
+  <div class="wrap">
+    <div class="pview reveal"><span class="tag">Batch 01</span><canvas id="prodCv" aria-label="3D view of the selected HUSH stick, drag to turn"></canvas></div>
+    <div class="pinfo reveal">
+      <div class="eyebrow">Preorder · First batch</div>
+      <h2 style="margin-top:12px">HUSH Deodorant</h2>
+      <div class="scent">Orange &amp; Bergamot · Unisex</div>
+      <p style="color:var(--stone);margin:0">Bright citrus up front that settles into something clean and soft. One scent for everyone. Pick the look that's yours.</p>
+
+      <div class="notes">
+        <div><small>Top</small><span>Orange</span></div>
+        <div><small>Heart</small><span>Bergamot</span></div>
+        <div><small>Feel</small><span>Clean, light</span></div>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom:8px">Colorway</div>
+      <div class="swatches" role="group" aria-label="Colorway">
+        <button class="sw" aria-pressed="true" data-pal="onyx"><i style="background:linear-gradient(135deg,#151516 55%,#c9ccd1 55%)"></i>Onyx</button>
+        <button class="sw" aria-pressed="false" data-pal="pearl"><i style="background:linear-gradient(135deg,#d6cfc3 55%,#d8b46a 55%)"></i>Pearl Gold</button>
+        <button class="sw" aria-pressed="false" data-pal="charRose"><i style="background:linear-gradient(135deg,#38383a 55%,#d9a58c 55%)"></i>Charcoal Rose</button>
+        <button class="sw" aria-pressed="false" data-pal="slate"><i style="background:linear-gradient(135deg,#5d5f63 55%,#ecebe8 55%)"></i>Slate</button>
+        <button class="sw" aria-pressed="false" data-pal="sand"><i style="background:linear-gradient(135deg,#c9b79d 55%,#c99a66 55%)"></i>Desert Sand</button>
+        <button class="sw" aria-pressed="false" data-pal="sage"><i style="background:linear-gradient(135deg,#7b8876 55%,#d8cbb0 55%)"></i>Sage</button>
+        <button class="sw" aria-pressed="false" data-pal="clay"><i style="background:linear-gradient(135deg,#9c6650 55%,#d8cbb0 55%)"></i>Desert Clay</button>
+        <button class="sw" aria-pressed="false" data-pal="midnight"><i style="background:linear-gradient(135deg,#1b2333 55%,#c9ccd1 55%)"></i>Midnight</button>
+        <button class="sw" aria-pressed="false" data-pal="bone"><i style="background:linear-gradient(135deg,#e6e0d4 55%,#5f6266 55%)"></i>Bone</button>
+        <button class="sw" aria-pressed="false" data-pal="mocha"><i style="background:linear-gradient(135deg,#4a3b33 55%,#d8b46a 55%)"></i>Mocha</button>
+      </div>
+
+      <div class="price"><b>$16</b><span>2.6 oz (75 g) · per stick</span></div>
+
+      <div class="goal" aria-live="polite">
+        <div class="row"><span><b id="claimed">0</b> / 50 claimed</span><span id="goalNote">Batch goal</span></div>
+        <div class="bar"><i id="barFill"></i></div>
+      </div>
+
+      <!-- Preorders are not open yet: this collects emails. When Shopify goes live, swap this form for the Shopify buy button. -->
+      <div class="bundle" role="note"><span class="dot" aria-hidden="true"></span><span><b>Bundle tip:</b> add a 2nd stick and it ships free.</span></div>
+      <form class="notify" id="notifyForm" novalidate>
+        <input type="email" name="email" placeholder="Email for drop day" autocomplete="email" required aria-label="Email address">
+        <button class="btn" type="submit">Notify me</button>
+      </form>
+      <div class="msg" id="notifyMsg"></div>
+
+      <ul class="ship">
+        <li>$5 flat shipping per order. A second stick ships in the same box.</li>
+        <li>Free local pickup in Phoenix.</li>
+        <li>Ships about 3 weeks after the drop closes, with tracking.</li>
+      </ul>
+      <p class="fine"><b>Preorder terms.</b> You're charged when you place your preorder. Your order reserves a stick from our first production run, which we place once the batch goal is reached. If we don't reach the goal, you get a full refund to your original payment method. You can cancel for a full refund any time before production starts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW PREORDERS WORK -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>How the first drop works.</h2>
+      <p>HUSH is made in small batches. Your preorder is what gets the first batch made, so here's exactly what happens after you order.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Reserve yours</h3><p>Place your preorder during the drop. You're charged at checkout and get a confirmation email right away.</p><span class="when">Drop week</span></div>
+      <div class="step reveal"><div class="n">02</div><h3>We hit 50</h3><p>The moment the batch goal is reached, we place the order with our lab. We'll email you when it happens.</p><span class="when">As soon as the goal hits</span></div>
+      <div class="step reveal"><div class="n">03</div><h3>Made fresh</h3><p>Your stick is made, filled and labeled. We share photos and video from production so you can watch it come together.</p><span class="when">About 2 weeks</span></div>
+      <div class="step reveal"><div class="n">04</div><h3>Packed &amp; shipped</h3><p>Every order is packed by hand in Phoenix, in order-number order. Tracking lands in your inbox.</p><span class="when">About 3 weeks total</span></div>
+    </div>
+    <div class="promise">
+      <div class="reveal"><b>Goal not met? Full refund.</b><span>If the batch doesn't reach 50, every order is refunded to the original card.</span></div>
+      <div class="reveal"><b>Cancel anytime before production.</b><span>Changed your mind? Email us before production starts and we'll refund you in full.</span></div>
+      <div class="reveal"><b>Weekly updates.</b><span>You'll never wonder where your order is. We email at every step.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDING 50 -->
+<section class="founding" id="founding">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">For the first batch only</div>
+      <h2 style="margin-top:14px">The <span class="foil">Founding 50.</span></h2>
+      <p>The first 50 people to order aren't just customers. You're the reason HUSH exists.</p>
+      <div class="card01">BATCH 01 · Nº 07 / 50</div>
+    </div>
+    <ul class="perks reveal">
+      <li><b>01</b><span>You're numbered. Your order confirmation and packing slip say exactly which of the 50 you are.</span></li>
+      <li><b>02</b><span>First access to our next scent before it opens to everyone.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="wrap">
+    <div class="head reveal"><h2>Made for the way you actually sweat.</h2><p>Built in Phoenix, where 110° is a normal Tuesday.</p></div>
+    <div class="why-grid">
+      <div class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M8.5 23.5 23.5 8.5"/></svg><h3>No aluminum. No baking soda.</h3><p>Nothing that blocks your sweat and nothing that burns. Gentle enough for every day.</p></div>
+      <div class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c4 6 8 10 8 15a8 8 0 0 1-16 0c0-5 4-9 8-15Z"/></svg><h3>Holds up in the heat.</h3><p>Sweat at the gym, in the car, on the job. You stay fresh, and nobody has to know.</p></div>
+      <div class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h20M16 6v20" opacity=".35"/><circle cx="16" cy="16" r="4"/></svg><h3>A quiet scent.</h3><p>Light and close to skin. It won't compete with your cologne or perfume.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="wrap">
+    <div class="box reveal">
+      <h2>Why I started <span class="foil">HUSH.</span></h2>
+      <div>
+        <p>I grew up in Phoenix, sweating through summers selling door to door, working in the heat and training at the gym. Every deodorant either quit by noon, left white marks, or smelled like a locker room.</p>
+        <p>So I'm making the one I wanted: no aluminum, no baking soda, a scent that stays quiet, and a stick that actually holds up when it's 110° out.</p>
+        <div class="sig">— HUDSON, FOUNDER</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="reveal">Questions.</h2>
+    <div class="reveal">
+      <details><summary>When will my order ship?</summary><p>About 3 weeks after the drop closes. Your stick is made fresh after the batch goal is reached, then packed and shipped from Phoenix. We'll email you at every step and send tracking when it ships.</p></details>
+      <details><summary>What happens if the goal isn't reached?</summary><p>Every order is refunded in full to the original payment method. No store credit, no questions.</p></details>
+      <details><summary>Can I cancel my preorder?</summary><p>Yes. Email us any time before production starts and we'll refund you in full.</p></details>
+      <details><summary>When am I charged?</summary><p>At checkout, when you place your preorder. If the batch doesn't happen, that charge is refunded.</p></details>
+      <details><summary>How much is shipping?</summary><p>$5 flat per order. Bundle a second stick and it ships free in the same box. Local pickup in Phoenix is free.</p></details>
+      <details><summary>What's in it?</summary><p>Caprylic/Capric Triglyceride, Shea Butter, Stearyl Alcohol, Arrowroot Powder, Hydrogenated Castor Oil, Magnesium Hydroxide, Zinc Ricinoleate, Jojoba Seed Oil, Inulin, Fragrance, Vitamin E. No aluminum and no baking soda.</p></details>
+      <details><summary>Is it a men's or women's deodorant?</summary><p>Both. Orange &amp; Bergamot is unisex. Onyx and Pearl are the same stick in two looks, so pick the one you like.</p></details>
+      <details><summary>Does it stop sweat?</summary><p>No, and that's on purpose. HUSH is a deodorant, not an antiperspirant: it fights odor without blocking your sweat. You can sweat; you just won't smell like it.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="logo" style="margin-bottom:16px">HUSH</div><p style="max-width:22em">Small-batch, aluminum-free deodorant made for the heat. Phoenix, Arizona.</p></div>
+      <div><h4>Shop</h4><a href="#shop">Orange &amp; Bergamot</a><a href="#how">How preorders work</a><a href="#founding">Founding 50</a></div>
+      <div><h4>Help</h4><a href="#faq">FAQ</a><p>hushdeoderant@gmail.com</p><a href="#faq">Shipping &amp; refunds</a></div>
+    </div>
+    <div class="giant" aria-hidden="true">HUSH</div>
+    <div class="legal"><span>© 2026 HUSH. All rights reserved.</span><span>Deodorant, not an antiperspirant. Not intended to treat or prevent any condition.</span></div>
+  </div>
+</footer>
+
+<div class="slip" id="slip" aria-label="Free shipping offer">
+  <button class="open" id="slipOpen">2nd stick ships free</button>
+  <button class="close" id="slipX" aria-label="Hide offer">×</button>
+</div>
+
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle">
+  <div class="box">
+    <button class="x" id="popX" aria-label="Close">×</button>
+    <div class="eyebrow">Batch 01 · only 50 sticks</div>
+    <h3 id="popTitle">Your 2nd stick <span class="foil">ships free.</span></h3>
+    <p>Join the list. When you bundle, your second stick ships free, and you'll hear the moment the drop opens.</p>
+    <form class="notify" id="popForm" novalidate>
+      <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Email address">
+      <button class="btn" type="submit">Join</button>
+    </form>
+    <div class="msg" id="popMsg"></div>
+    <small>No spam. Unsubscribe anytime.</small>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="sticks.js?v=4"></script>
+<script>
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WAITLIST_ENDPOINT = 'https://hush-waitlist-9c243e.netlify.app/.netlify/functions/join';
+const GOAL = 50, CLAIMED = 0;          // set CLAIMED from Shopify once preorders open
+
+// one small studio per canvas: drag to turn, slow idle spin
+function studio(cv, sticks, camZ) {
+  const r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72;
+  const sc = new THREE.Scene();
+  if (THREE.RoomEnvironment) sc.environment = new THREE.PMREMGenerator(r).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  sc.add(new THREE.AmbientLight(0xffffff, 0.08));
+  const k = new THREE.SpotLight(lin('#ffe8d0'), 0.7, 40, 0.7, 1); k.position.set(-9, 8, 4); sc.add(k);
+  const rm = new THREE.SpotLight(lin('#ffcf9a'), 0.9, 30, 0.6, 1); rm.position.set(5, 6, -6); sc.add(rm);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100); cam.position.set(0, 1.6, camZ); cam.lookAt(0, 0.15, 0);
+  const objs = sticks.map(([men, x]) => { const s = makeStick(men, sc); s.position.x = x; return s; });
+  let rot = 0.35, vel = 0, drag = false, lx = 0, idleAt = 0, visible = true;
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h;
+    cam.position.z = camZ * (cam.aspect < 0.85 ? 1.15 : 1); cam.updateProjectionMatrix(); };
+  size(); addEventListener('resize', size);
+  cv.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - lx) * 0.012; lx = e.clientX; rot += vel; idleAt = performance.now(); });
+  const up = () => { drag = false; idleAt = performance.now(); cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(cv);
+  (function loop(t) { requestAnimationFrame(loop); if (!visible) return;
+    if (!drag) { vel *= 0.94; rot += vel; if (!REDUCED && t - idleAt > 2000) rot += 0.004; }
+    objs.forEach((o, i) => o.rotation.set(0.05, rot * (i ? -1 : 1), 0)); r.render(sc, cam); })(0);
+  return {sc, objs, set(men) { objs.forEach((o) => sc.remove(o)); objs.length = 0; const s = makeStick(men, sc); objs.push(s); }};
+}
+
+Promise.all(['300 100px Jost', '400 30px Jost', '500 30px Jost', '700 100px Jost', '200 100px Jost'].map((f) => document.fonts.load(f))).then(() => {
+  drawH();
+  studio(document.getElementById('heroCv'), [[true, -1.25], [false, 1.25]], 13.5);
+  const prod = studio(document.getElementById('prodCv'), [[true, 0]], 11.5);
+  document.querySelectorAll('.sw').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.sw').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    prod.set(b.dataset.pal);
+  }));
+});
+
+// goal bar
+document.getElementById('claimed').textContent = CLAIMED;
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) {
+  if (e.target.id === 'barFill') e.target.style.width = Math.min(100, CLAIMED / GOAL * 100) + '%';
+  else e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0.15});
+io.observe(document.getElementById('barFill'));
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+if (CLAIMED === 0) document.getElementById('goalNote').textContent = 'Opens soon';
+
+// email signups (same private list as before) — product box + popup
+const store = {get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }};
+function signup(formId, msgId, src, okText) {
+  document.getElementById(formId).addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById(msgId), btn = f.querySelector('button'), email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Enter a valid email.'; return; }
+    btn.disabled = true; msg.textContent = 'Saving…';
+    try {
+      const r = await fetch(WAITLIST_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, src})});
+      if (!r.ok) throw 0; const d = await r.json();
+      msg.textContent = d.already ? 'You’re already on the list. We’ll email you on drop day.' : okText;
+      store.set('hush_joined', '1'); f.reset();
+      if (formId === 'popForm') setTimeout(closePop, 2200);
+    } catch (_) { msg.textContent = 'Something went wrong. Try again.'; }
+    btn.disabled = false;
+  });
+}
+signup('notifyForm', 'notifyMsg', 'v2-drop', 'You’re in. We’ll email you the moment the drop opens.');
+signup('popForm', 'popMsg', 'v2-popup', 'You’re in. Bundle on drop day and your 2nd stick ships free.');
+
+// popup: once per visitor, after 8 seconds or half a page of scrolling
+const pop = document.getElementById('pop');
+const slip = document.getElementById('slip');
+function showSlip() { if (!store.get('hush_joined') && !store.get('hush_slip_off')) slip.classList.add('show'); }
+function openPop() { slip.classList.remove('show'); pop.hidden = false; pop.querySelector('input').focus({preventScroll: true}); }
+function closePop() { pop.hidden = true; store.set('hush_pop_seen', '1'); setTimeout(showSlip, 400); }
+document.getElementById('slipOpen').addEventListener('click', openPop);
+document.getElementById('slipX').addEventListener('click', () => { slip.classList.remove('show'); store.set('hush_slip_off', '1'); });
+if (store.get('hush_pop_seen')) setTimeout(showSlip, 1500);
+document.getElementById('popX').addEventListener('click', closePop);
+pop.addEventListener('click', (e) => { if (e.target === pop) closePop(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) closePop(); });
+if (!store.get('hush_pop_seen') && !store.get('hush_joined')) {
+  let shown = false; const show = () => { if (shown) return; shown = true; pop.hidden = false; pop.querySelector('input').focus({preventScroll: true}); removeEventListener('scroll', onScroll); };
+  const onScroll = () => { if (scrollY > document.body.scrollHeight * 0.35) show(); };
+  setTimeout(show, 1200);   // Hudson: popup on opening the site
+}
+</script>
+</body>
+</html>
