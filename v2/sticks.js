@@ -47,6 +47,9 @@ const FOILS = {
   bronze:    {stops: ['#e0b88a', '#9a6a3a', '#d4a878', '#7d5229'], line: '154,106,58',  metal: '#c99a66', full: false},
   gunmetal:  {stops: ['#8a8d92', '#3c3e42', '#7c7f84', '#2e3034'], line: '70,72,76',    metal: '#5f6266', full: true},
   copper:    {stops: ['#efb28e', '#9c5634', '#e2a07c', '#7a3f22'], line: '156,86,52',   metal: '#c98058', full: false},
+  citrus:    {stops: ['#fff3bf', '#e0b440', '#ffeaa0', '#c0952c'], line: '235,196,90',  metal: '#f0cf6a', full: false},   // brighter, lighter gold that pops on orange
+  ivory:     {stops: ['#ffffff', '#e6ded0', '#fbf7f0', '#cfc5b5'], line: '240,233,220', metal: '#efe8dc', full: true},
+  blackchrome:{stops: ['#5a5c60', '#0e0f10', '#4a4c50', '#060607'], line: '20,20,22',    metal: '#2a2b2e', full: true},
 };
 const PAL = {
   onyx:     {bg: '#151516', giant: '#1d1d20', gRou: 28, gMetal: false, small: '#8e9299', foil: 'silver', plastic: '#151516', env: 0.8},
@@ -74,6 +77,12 @@ const PAL = {
   adobe:    {bg: '#b5735a', giant: '#c07d63', gRou: 32, gMetal: false, small: '#fbefe7', foil: 'bronze',    plastic: '#b5735a', env: 0.5},
   canyon:   {bg: '#7f4530', giant: '#8b503a', gRou: 28, gMetal: false, small: '#f1e0d4', foil: 'copper',    plastic: '#7f4530', env: 0.65},
   clayRose: {bg: '#9c6650', giant: '#a8705a', gRou: 30, gMetal: false, small: '#f3e6dc', foil: 'rose',      plastic: '#9c6650', env: 0.55},
+  // ---- round 3 (2026-12-17): make the thin front HUSH pop on orange without changing the font ----
+  burntCitrus:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'citrus',     plastic: '#b0582c', env: 0.55},
+  deepBurnt: {bg: '#8f3f17', giant: '#9a4920', gRou: 28, gMetal: false, small: '#f8e6d6', foil: 'citrus',      plastic: '#8f3f17', env: 0.6},
+  burntIvory:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#fbeee3', foil: 'ivory',       plastic: '#b0582c', env: 0.55},
+  burntBlack:{bg: '#b0582c', giant: '#bb6438', gRou: 30, gMetal: false, small: '#2a160c', foil: 'blackchrome', plastic: '#b0582c', env: 0.55},
+  sunsetCitrus:{bg: '#8a3f2a', giant: '#964a34', gRou: 30, gMetal: false, small: '#f4e3d8', foil: 'citrus',    plastic: '#8a3f2a', env: 0.6},
 };
 const palOf = (men) => typeof men === 'string' ? PAL[men] : (men ? PAL.onyx : PAL.pearl);
 
